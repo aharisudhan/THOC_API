@@ -8,32 +8,32 @@ export interface CrabDetails {
   molting: string
   maling: string
   spawning: string
-  crab_dieseases: string
-  hard_shell_crabing: string
-  soft_shell_crabing: string
-  crab_fossil: string
-  regional_crabbing_info: string
-  crabing_industry: string
-  internet_links: string
+  crabDieseases: string
+  hardShellCrabing: string
+  softShellCrabing: string
+  crabFossil: string
+  regionalCrabbingInfo: string
+  crabingIndustry: string
+  internetLinks: string
   faq: string
-  books_and_resources: string
+  booksAndResources: string
   biologicalInformation: string
   status: string
   created: Date
   updated: Date
   updated_by: number
-  super_kingdom: number
+  superKingdom: number
   kingdom: number
   phylum: number
-  sub_phylum: number
-  crab_class: number
-  crab_order: number
-  infra_order: number
-  crab_section: number
-  sub_section: number
-  super_family: number
+  subPhylum: number
+  crabClass: number
+  crabOrder: number
+  infraOrder: number
+  crabSection: number
+  subSection: number
+  superFamily: number
   family: number
-  sub_family: number
+  subFamily: number
   genus: number
   species: number
 }

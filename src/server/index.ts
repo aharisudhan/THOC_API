@@ -8,6 +8,8 @@ import * as health from './health'
 import * as middlewares from './middlewares'
 import * as user from './users'
 import * as superKingdom from './superKingdom'
+import * as kingdom from './kingdom'
+import * as phylum from './phylum'
 import * as koaBody from 'koa-body'
 
 export class AppServer {
@@ -85,6 +87,8 @@ export function createServer(container: ServiceContainer): AppServer {
   health.init(app, container)
   user.init(app, container)
   superKingdom.init(app, container)
+  kingdom.init(app, container)
+  phylum.init(app, container)
 
   return appSrv
 }

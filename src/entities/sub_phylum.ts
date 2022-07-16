@@ -7,7 +7,7 @@ export interface SubPhylum {
   created: Date
   updated: Date
   updated_by: number
-  super_kingdom: number
+  superKingdom: number
   kingdom: number
   phylum: number
 }

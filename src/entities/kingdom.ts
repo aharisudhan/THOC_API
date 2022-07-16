@@ -7,5 +7,5 @@ export interface Kingdom {
   created: Date
   updated: Date
   updated_by: number
-  super_kingdom: number
+  superKingdom: number
 }

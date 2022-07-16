@@ -7,14 +7,14 @@ export interface Family {
   created: Date
   updated: Date
   updated_by: number
-  super_kingdom: number
+  superKingdom: number
   kingdom: number
   phylum: number
-  sub_phylum: number
-  crab_class: number
-  crab_order: number
-  infra_order: number
-  crab_section: number
-  sub_section: number
-  super_family: number
+  subPhylum: number
+  crabClass: number
+  crabOrder: number
+  infraOrder: number
+  crabSection: number
+  subSection: number
+  superFamily: number
 }
