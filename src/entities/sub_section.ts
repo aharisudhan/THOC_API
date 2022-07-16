@@ -1,0 +1,18 @@
+export interface SubSection {
+  id?: number
+  name: string
+  images: any
+  status: string
+  description: string
+  created: Date
+  updated: Date
+  updated_by: number
+  super_kingdom: number
+  kingdom: number
+  phylum: number
+  sub_phylum: number
+  crab_class: number
+  crab_order: number
+  infra_order: number
+  crab_section: number
+}
