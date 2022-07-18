@@ -131,7 +131,7 @@ export class KingdomRepository {
               .delete()
               .where({'kingdom':id});
       await trx
-              .from('_family')
+              .from('super_family')
               .delete()
               .where({'kingdom':id});
       await trx

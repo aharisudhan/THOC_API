@@ -10,6 +10,6 @@ export interface CrabOrder {
   superKingdom: number
   kingdom: number
   phylum: number
-  sub_phylum: number
-  crab_class: number
+  subPhylum: number
+  crabClass: number
 }

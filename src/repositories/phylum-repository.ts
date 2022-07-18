@@ -129,7 +129,7 @@ export class PhylumRepository {
               .delete()
               .where({'phylum':id});
       await trx
-              .from('_family')
+              .from('super_family')
               .delete()
               .where({'phylum':id});
       await trx

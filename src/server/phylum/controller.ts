@@ -29,7 +29,7 @@ export class  PhylumController {
     const  PhylumDto:  Phylum = ctx.request.body;
      PhylumDto.updated_by = authUser.id
      PhylumDto.images = JSON.stringify(images)
-    const newPhylum = await this.manager.create( PhylumDto)
+    const newPhylum = await this.manager.create(PhylumDto)
     ctx.body = new  PhylumModel(newPhylum)
     ctx.status = 201
     ctx.set('location', '/api/v1/phylum/me')

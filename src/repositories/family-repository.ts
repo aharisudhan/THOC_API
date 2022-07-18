@@ -1,0 +1,198 @@
+import { Family } from '../entities'
+import { MySql } from '../lib/database'
+import { NotFoundError, ValidationError } from '../errors'
+
+export class FamilyRepository {
+  private readonly TABLE: string = 'family'
+  private db: MySql
+
+  constructor(db: MySql) {
+    this.db = db
+  }
+
+  public async findById(id: number): Promise<Family> {
+    const conn = await this.db.getConnection()
+    const row = await conn
+      .select()
+      .from(this.TABLE)
+      .where({ id })
+      .first()
+
+    if (!row) {
+      throw new NotFoundError('family does not exist')
+    }
+    return this.transform(row)
+  }
+
+  public async findAll(): Promise<any> {
+    const conn = await this.db.getConnection()
+    const row = await conn
+      .table(this.TABLE).select('*');
+    if (!row) {
+      throw new NotFoundError('No family found')
+    }  
+    this.transformList(row);  
+    return row;
+  }
+
+  public async insert(family: Family): Promise<Family> {
+    family.created = new Date()
+    family.updated = new Date()
+    family.status = 'active'
+    const conn = await this.db.getConnection()
+    try{
+      const result = await conn.table(this.TABLE).insert({
+          name: family.name,
+          images: family.images,
+          description: family.description,
+          status: family.status,
+          super_kingdom: family.superKingdom,
+          kingdom: family.kingdom,
+          phylum: family.phylum,
+          sub_phylum: family.subPhylum,
+          crab_class: family.crabClass,
+          crab_order: family.crabOrder,
+          crab_section: family.crabSection,
+          sub_section: family.subSection,
+          super_family: family.superFamily,
+          created: family.created,
+          updated: family.updated,
+          updated_by: family.updated_by    
+      })
+      const response:Family = await this.findById(result[0]);
+    return response;
+
+    }catch (err) {
+      if (err.code === 'ER_DUP_ENTRY') {
+        throw new ValidationError(` ${family.name} family already exists`, err)
+      }
+      throw err
+    }
+  }
+ public async update(family: Family): Promise<Family> {
+    family.updated = new Date()
+    const conn = await this.db.getConnection()
+     try{ 
+      await conn.table(this.TABLE).update({
+      name: family.name,
+      images: family.images,
+      description: family.description,
+      super_kingdom: family.superKingdom,  
+      kingdom: family.kingdom , 
+      phylum: family.phylum , 
+      sub_phylum: family.subPhylum , 
+      crab_class: family.crabClass , 
+      crab_order: family.crabOrder,
+      crab_section: family.crabSection,
+      sub_section: family.subSection,
+      super_family: family.superFamily,
+      status: family.status,
+      updated: family.updated,
+      updated_by: family.updated_by
+      
+    }).where({id: family.id});
+        return await this.findById(family.id);
+      }catch (err) {
+          if (err.code === 'ER_DUP_ENTRY') {
+            throw new ValidationError(` ${family.name} family already exists`, err)
+          }
+          throw err
+        }
+  }
+  
+  
+ public async updateStatus(id: number, status: string): Promise<void> {
+    const conn = await this.db.getConnection()
+    try {
+       await conn
+      .table(this.TABLE)
+      .update({
+        status: status,
+        updated: new Date()
+      })
+      .where('id', id)
+    } catch (error) {
+      throw error
+    }
+  }
+  public async delete(id: number): Promise<void> {
+    const trx = await this.db.getTransaction()
+    try {
+      await trx
+              .from('sub_family')
+              .delete()
+              .where({'family':id});
+      await trx
+              .from('genus')
+              .delete()
+              .where({'family':id});
+      await trx
+              .from('species')
+              .delete()
+              .where({'family':id});
+      await trx
+              .from('crab_details')
+              .delete()
+              .where({'family':id});
+      await trx
+        .from(this.TABLE)
+        .delete()
+        .where({ id: id })
+      await trx.commit()
+    } catch (error) {
+      trx.rollback(error)
+      throw error
+    }
+  }
+
+  private transform(row: any): Family {
+    return {
+      id: row.id,
+      name: row.name,
+      description: row.description,
+      updated_by: row.updated_by,
+      superKingdom: row.super_kingdom,
+      kingdom: row.kingdom,
+      phylum: row.phylum,
+      subPhylum: row.sub_phylum,
+      crabClass: row.crab_class,
+      crabOrder: row.crab_order,
+      infraOrder: row.infra_order,
+      crabSection: row.crab_section,
+      subSection: row.sub_section,
+      superFamily: row.super_family,
+      status: row.status,
+      images: row.images,
+      created: row.created,
+      updated: row.updated,
+    }
+  }
+  
+  private transformList(rows: any): Family[] {
+    let classList:any = [];  
+    for (let row of rows) {
+      const obj = {
+        id: row.id,
+        name: row.name,
+        description: row.description,
+        updated_by: row.updated_by,
+        status: row.status,
+        superKingdom: row.super_kingdom,
+        kingdom: row.kingdom,
+        phylum: row.phylum,
+        subPhylum: row.sub_phylum,
+        crabClass: row.crab_class,
+        crabOrder: row.crab_order,
+        infraOrder: row.infra_order,
+        crabSection: row.crab_section,
+        subSection: row.sub_section,
+        superFamily: row.super_family,
+        images: row.images,
+        created: row.created,
+        updated: row.updated
+      }
+    classList.push(obj);
+    }
+    return classList;
+  }
+}

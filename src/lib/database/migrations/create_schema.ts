@@ -822,7 +822,7 @@ export function up(db: knex) {
         table.text('internet_links').notNullable()
         table.text('faq').notNullable()
         table.text('books_and_resources').notNullable()
-        table.text('biologicalInformation').notNullable()
+        table.text('biological_information').notNullable()
         table.enum('status', ['active', 'inActive']).notNullable()
         table.dateTime('created').notNullable()
         table.dateTime('updated').notNullable()

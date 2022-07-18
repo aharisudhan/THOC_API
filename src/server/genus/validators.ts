@@ -1,0 +1,40 @@
+import * as Joi from 'joi'
+
+export const create: Joi.SchemaMap = {
+  name: Joi.string().required(),
+  superKingdom: Joi.number().required(),
+  kingdom: Joi.number().required(),
+  phylum: Joi.number().required(),
+  subPhylum: Joi.number().required(),
+  class: Joi.number().required(),
+  order: Joi.number().required(),
+  infraOrder: Joi.number().required(),
+  section: Joi.number().required(),
+  subSection: Joi.number().required(),
+  superFamily: Joi.number().required(),
+  family: Joi.number().required(),
+  subFamily: Joi.number().required(),
+}
+
+export const update: Joi.SchemaMap = {
+  id: Joi.number().required(),
+  name: Joi.string().required(),
+  superKingdom: Joi.number().required(),
+  kingdom: Joi.number().required(),
+  phylum: Joi.number().required(),
+  subPhylum: Joi.number().required(),
+  class: Joi.number().required(),
+  order: Joi.number().required(),
+  infraOrder: Joi.number().required(),
+  section: Joi.number().required(),
+  subSection: Joi.number().required(),
+  superFamily: Joi.number().required(),
+  family: Joi.number().required(),
+  subFamily: Joi.number().required(),
+}
+
+export const updateStatus: Joi.SchemaMap = {
+  id: Joi.number().required(),
+  status: Joi.string().required()
+}
+

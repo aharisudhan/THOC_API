@@ -10,6 +10,18 @@ import * as user from './users'
 import * as superKingdom from './superKingdom'
 import * as kingdom from './kingdom'
 import * as phylum from './phylum'
+import * as subPhylum from './subPhylum'
+import * as crabClass from './crabClass'
+import * as order from './order'
+import * as infraOrder from './infraOrder'
+import * as section from './section'
+import * as subSection from './subSection'
+import * as superFamily from './superFamily'
+import * as family from './family'
+import * as subFamily from './subFamily'
+import * as genus from './genus'
+import * as speices from './speices'
+import * as crabDetails from './crabDetails'
 import * as koaBody from 'koa-body'
 
 export class AppServer {
@@ -89,6 +101,18 @@ export function createServer(container: ServiceContainer): AppServer {
   superKingdom.init(app, container)
   kingdom.init(app, container)
   phylum.init(app, container)
+  subPhylum.init(app, container)
+  crabClass.init(app, container)
+  order.init(app, container)
+  infraOrder.init(app, container)
+  section.init(app, container)
+  subSection.init(app, container)
+  superFamily.init(app, container)
+  family.init(app, container)
+  subFamily.init(app, container)
+  genus.init(app, container)
+  speices.init(app, container)
+  crabDetails.init(app, container)
 
   return appSrv
 }

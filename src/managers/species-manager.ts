@@ -1,0 +1,34 @@
+import { Species } from '../entities'
+import { SpeciesRepository } from '../repositories'
+
+export class SpeciesManager {
+  private repo: SpeciesRepository
+
+  constructor(repo: SpeciesRepository) {
+    this.repo = repo
+  }
+
+  public findById(id: number): Promise<Species> {
+    return this.repo.findById(id)
+  }
+  
+  public async findAll(): Promise<Species[]> {
+    return this.repo.findAll();
+  }
+
+  public create(Species: Species): Promise<Species> {
+    return this.repo.insert(Species);
+  }
+
+  public update(Species: Species): Promise<Species> {
+    return this.repo.update(Species)
+  }
+
+  public updateStatus(id: number, status: string): Promise<void> {
+    return this.repo.updateStatus(id, status);
+  }
+  
+  public delete(id:number): Promise<void> {
+    return this.repo.delete(id)
+  }
+}

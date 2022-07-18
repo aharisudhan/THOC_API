@@ -2,6 +2,7 @@ export interface CrabDetails {
   id?: number
   name: string
   images: any
+  description: string
   identification: string
   anotomy: string
   lifecycle: string
