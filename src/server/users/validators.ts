@@ -8,13 +8,17 @@ export const createUser: Joi.SchemaMap = {
   password: Joi.string()
     .trim()
     .required(),
-  firstName: Joi.string().required(),
-  lastName: Joi.string().required()
+  firstName: Joi.string().required()
+  // lastName: Joi.string().required()
 }
 
 export const updateUser: Joi.SchemaMap = {
-  firstName: Joi.string().required(),
-  lastName: Joi.string().required()
+   email: Joi.string()
+    .email()
+    .trim()
+    .required(),
+  firstName: Joi.string().required()
+  // lastName: Joi.string().required()
 }
 
 export const changePassword: Joi.SchemaMap = {
