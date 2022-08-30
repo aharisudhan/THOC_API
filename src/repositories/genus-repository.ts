@@ -35,38 +35,39 @@ export class GenusRepository {
     return row;
   }
 
-  public async insert(family: Genus): Promise<Genus> {
-    family.created = new Date()
-    family.updated = new Date()
-    family.status = 'active'
+  public async insert(genus: Genus): Promise<Genus> {
+    genus.created = new Date()
+    genus.updated = new Date()
+    genus.status = 'active'
     const conn = await this.db.getConnection()
     try{
       const result = await conn.table(this.TABLE).insert({
-          name: family.name,
-          images: family.images,
-          description: family.description,
-          status: family.status,
-          super_kingdom: family.superKingdom,
-          kingdom: family.kingdom,
-          phylum: family.phylum,
-          sub_phylum: family.subPhylum,
-          crab_class: family.crabClass,
-          crab_order: family.crabOrder,
-          crab_section: family.crabSection,
-          sub_section: family.subSection,
-          super_family: family.superFamily,
-          family: family.family,
-          sub_family: family.subFamily,
-          created: family.created,
-          updated: family.updated,
-          updated_by: family.updated_by    
+          name: genus.name,
+          images: genus.images,
+          description: genus.description,
+          status: genus.status,
+          super_kingdom: genus.superKingdom,
+          kingdom: genus.kingdom,
+          phylum: genus.phylum,
+          sub_phylum: genus.subPhylum,
+          crab_class: genus.crabClass,
+          crab_order: genus.crabOrder,
+          infra_order :genus.infraOrder,
+          crab_section:genus.crabSection,
+          sub_section:genus.subSection,
+          super_family:genus.superFamily,
+          family:genus.family,
+          sub_family:genus.subFamily,
+          created:genus.created,
+          updated:genus.updated,
+          updated_by:genus.updated_by    
       })
       const response:Genus = await this.findById(result[0]);
     return response;
 
     }catch (err) {
       if (err.code === 'ER_DUP_ENTRY') {
-        throw new ValidationError(` ${family.name} genus already exists`, err)
+        throw new ValidationError(` ${genus.name} genus already exists`, err)
       }
       throw err
     }
@@ -85,6 +86,7 @@ export class GenusRepository {
       sub_phylum: genus.subPhylum , 
       crab_class: genus.crabClass , 
       crab_order: genus.crabOrder,
+      infra_order :genus.infraOrder,
       crab_section: genus.crabSection,
       sub_section: genus.subSection,
       super_family: genus.superFamily,

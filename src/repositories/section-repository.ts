@@ -52,6 +52,7 @@ export class SectionRepository {
           sub_phylum: section.subPhylum,
           crab_class: section.crabClass,
           crab_order: section.crabOrder,
+          infra_order :section.infraOrder,
           created: section.created,
           updated: section.updated,
           updated_by: section.updated_by    
@@ -82,7 +83,8 @@ export class SectionRepository {
       phylum: section.phylum , 
       sub_phylum: section.subPhylum , 
       crab_class: section.crabClass , 
-      crab_order: section.crabOrder
+      crab_order: section.crabOrder,
+      infra_order :section.infraOrder
     }).where({id: section.id});
         return await this.findById(section.id);
       }catch (err) {

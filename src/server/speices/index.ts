@@ -9,7 +9,7 @@ import { SpeciesController } from './controller'
 import * as validators from './validators'
 
 export function init(server: Koa, container: ServiceContainer) {
-  const router = new Router({ prefix: '/api/v1/genus' })
+  const router = new Router({ prefix: '/api/v1/speices' })
   const controller = new SpeciesController(container.managers.species, container.lib.fileUpload)
   router.get(
     '/all',

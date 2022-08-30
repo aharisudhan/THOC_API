@@ -6,8 +6,8 @@ export const create: Joi.SchemaMap = {
   kingdom: Joi.number().required(),
   phylum: Joi.number().required(),
   subPhylum: Joi.number().required(),
-  class: Joi.number().required(),
-  order: Joi.number().required(),
+  crabClass: Joi.number().required(),
+  crabOrder: Joi.number().required(),
 }
 
 export const update: Joi.SchemaMap = {
@@ -17,8 +17,8 @@ export const update: Joi.SchemaMap = {
   kingdom: Joi.number().required(),
   phylum: Joi.number().required(),
   subPhylum: Joi.number().required(),
-  class: Joi.number().required(),
-  order: Joi.number().required(),
+  crabClass: Joi.number().required(),
+  crabOrder: Joi.number().required(),
 }
 
 export const updateStatus: Joi.SchemaMap = {
