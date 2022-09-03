@@ -62,6 +62,19 @@ export class  SpeciesController {
     ctx.body = new  SpeciesModel(species)
     ctx.status = 200
   }
+  public async getByFamilyAndGenusId(ctx: Context) {
+    const queryParams = ctx.request.query;
+    const familyId = queryParams.familyId;    
+    const genusId = queryParams.genusId;       
+    if(familyId && genusId){
+      const  genus = await this.manager.findByFamilyAndGenusId(parseInt(familyId[0]), parseInt(genusId[0]))
+      ctx.body = new  SpeciesModel(genus)
+      ctx.status = 200
+    }else{
+      ctx.body = "familyId & genusId parameters are required"
+      ctx.status = 400
+    }
+  }
 
   public async getAll(ctx: Context) {
     const  speciesList = await this.manager.findAll()

@@ -23,6 +23,19 @@ export class GenusRepository {
     }
     return this.transform(row)
   }
+  public async findByFamilyId(id: number): Promise<Genus> {
+    const conn = await this.db.getConnection()
+    const row = await conn
+      .select()
+      .from(this.TABLE)
+      .where({ "family": id })
+      .first()
+
+    if (!row) {
+      throw new NotFoundError('no genus found')
+    }
+    return this.transform(row)
+  }
 
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()

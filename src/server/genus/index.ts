@@ -17,6 +17,13 @@ export function init(server: Koa, container: ServiceContainer) {
     middleware.authorization([Role.user, Role.admin, Role.superAdmin]),
     controller.getAll.bind(controller)
   )
+  
+  router.get(
+    '/by',
+    middleware.authentication(container.lib.authenticator),
+    middleware.authorization([Role.user, Role.admin, Role.superAdmin]),     
+    controller.getByFamilyId.bind(controller)
+  )
 router.get(
     '/:id',
     middleware.authentication(container.lib.authenticator),

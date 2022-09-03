@@ -11,6 +11,9 @@ export class GenusManager {
   public findById(id: number): Promise<Genus> {
     return this.repo.findById(id)
   }
+  public findByFamilyId(id: number): Promise<Genus> {
+    return this.repo.findByFamilyId(id)
+  }
   
   public async findAll(): Promise<Genus[]> {
     return this.repo.findAll();
