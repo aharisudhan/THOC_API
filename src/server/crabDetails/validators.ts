@@ -15,7 +15,7 @@ export const create: Joi.SchemaMap = {
   family: Joi.number().required(),
   subFamily: Joi.number().required(),
   genus: Joi.number().required(),
-  speices: Joi.number().required(),
+  species: Joi.number().required(),
 }
 
 export const update: Joi.SchemaMap = {
@@ -34,7 +34,7 @@ export const update: Joi.SchemaMap = {
   family: Joi.number().required(),
   subFamily: Joi.number().required(),
   genus: Joi.number().required(),
-  speices: Joi.number().required(),
+  species: Joi.number().required(),
 }
 
 export const updateStatus: Joi.SchemaMap = {
