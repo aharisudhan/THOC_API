@@ -66,8 +66,8 @@ export class  GenusController {
     const queryParams = ctx.request.query;
     const familyId = queryParams.familyId;    
     if(familyId){
-      const  genus = await this.manager.findByFamilyId(parseInt(familyId[0]))
-      ctx.body = new  GenusModel(genus)
+      const genusList = await this.manager.findByFamilyId(parseInt(familyId[0]))
+      ctx.body = genusList
       ctx.status = 200
     }else{
       ctx.body = "familyId parameter is required"

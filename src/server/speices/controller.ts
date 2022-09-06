@@ -68,7 +68,7 @@ export class  SpeciesController {
     const genusId = queryParams.genusId;       
     if(familyId && genusId){
       const  genus = await this.manager.findByFamilyAndGenusId(parseInt(familyId[0]), parseInt(genusId[0]))
-      ctx.body = new  SpeciesModel(genus)
+      ctx.body = genus;
       ctx.status = 200
     }else{
       ctx.body = "familyId & genusId parameters are required"

@@ -11,7 +11,7 @@ export class SpeciesManager {
   public findById(id: number): Promise<Species> {
     return this.repo.findById(id)
   }
-  public findByFamilyAndGenusId(familyId: number, genusId: number): Promise<Species> {
+  public findByFamilyAndGenusId(familyId: number, genusId: number): Promise<any> {
     return this.repo.findByFamilyAndGenusId(familyId, genusId);
   }
   
