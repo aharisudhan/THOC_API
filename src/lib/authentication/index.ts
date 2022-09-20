@@ -1,5 +1,6 @@
 import * as jwt from 'jsonwebtoken'
 import { User } from '../../entities'
+import { LoginInfo } from '../../entities/login_info'
 import { UnauthorizedError } from '../../errors'
 import { UserRepository } from '../../repositories'
 
@@ -17,7 +18,7 @@ export enum Role {
 
 export interface Authenticator {
   validate(token: string): Promise<AuthUser>
-  authenticate(user: User): string
+  authenticate(user: User): LoginInfo
 }
 
 export class JWTAuthenticator implements Authenticator {
@@ -44,13 +45,16 @@ export class JWTAuthenticator implements Authenticator {
     }
   }
 
-  public authenticate(user: User): string {
-    return jwt.sign(
+  public authenticate(user: User): LoginInfo {
+    return {
+      token: jwt.sign(
       { id: user.id, email: user.email, role: user.role },
       this.secret,
       {
-        expiresIn: 60 * 60
+        expiresIn: 2400 * 60
       }
-    )
+    ),
+    role: user.role
+    }
   }
 }

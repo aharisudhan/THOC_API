@@ -13,9 +13,23 @@ export class SpeciesRepository {
   public async findById(id: number): Promise<Species> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select()
-      .from(this.TABLE)
-      .where({ id })
+      .select('s.id','s.name', 's.images', 's.status','s.description', 's.created', 's.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sf.name as superFamily','f.name as family','sbf.name as subFamily','g.name as genus','u.email as updatedBy')
+        .from('species as s')
+        .leftJoin('super_kingdom AS sk', 's.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 's.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 's.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 's.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 's.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 's.crab_order', 'co.id')
+        .leftJoin('infra_order AS io', 's.infra_order', 'io.id')
+        .leftJoin('crab_section AS cs', 's.crab_section', 'cs.id')
+        .leftJoin('sub_section AS ss', 's.sub_section', 'ss.id')
+        .leftJoin('super_family AS sf', 's.super_family', 'sf.id')
+        .leftJoin('family AS f', 's.family', 'f.id')
+        .leftJoin('sub_family AS sbf', 's.family', 'sbf.id')
+        .leftJoin('genus AS g', 's.genus', 'g.id')
+        .leftJoin('users AS u', 's.updated_by', 'u.id')
+        .where('s.id', '=', id)
       .first()
 
     if (!row) {
@@ -26,10 +40,9 @@ export class SpeciesRepository {
   public async findByFamilyAndGenusId(familyId: number, genusId: number): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select()
+      .select('name')
       .from(this.TABLE)
       .where({ "family": familyId, "genus": genusId })
-      .first()
 
     if (!row) {
       throw new NotFoundError('species does not exist')
@@ -40,7 +53,22 @@ export class SpeciesRepository {
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .table(this.TABLE).select('*');
+      .select('s.id','s.name', 's.images', 's.status','s.description', 's.created', 's.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sf.name as superFamily','f.name as family','sbf.name as subFamily','g.name as genus','u.email as updatedBy')
+        .from('species as s')
+        .leftJoin('super_kingdom AS sk', 's.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 's.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 's.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 's.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 's.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 's.crab_order', 'co.id')
+        .leftJoin('infra_order AS io', 's.infra_order', 'io.id')
+        .leftJoin('crab_section AS cs', 's.crab_section', 'cs.id')
+        .leftJoin('sub_section AS ss', 's.sub_section', 'ss.id')
+        .leftJoin('super_family AS sf', 's.super_family', 'sf.id')
+        .leftJoin('family AS f', 's.family', 'f.id')
+        .leftJoin('sub_family AS sbf', 's.family', 'sbf.id')
+        .leftJoin('genus AS g', 's.genus', 'g.id')
+        .leftJoin('users AS u', 's.updated_by', 'u.id');
     if (!row) {
       throw new NotFoundError('No species found')
     }  

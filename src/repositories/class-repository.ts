@@ -13,9 +13,14 @@ export class CrabClassRepository {
   public async findById(id: number): Promise<CrabClass> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select()
-      .from(this.TABLE)
-      .where({ id })
+      .select('cc.id','cc.name', 'cc.images', 'cc.status','cc.description', 'cc.created', 'cc.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','u.email as updatedBy')
+        .from('crab_class as cc')
+        .leftJoin('super_kingdom AS sk', 'cc.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'cc.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'cc.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'cc.sub_phylum', 'sp.id')
+        .leftJoin('users AS u', 'cc.updated_by', 'u.id')
+        .where('cc.id', '=', id)
       .first()
 
     if (!row) {
@@ -27,8 +32,14 @@ export class CrabClassRepository {
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .table(this.TABLE).select('*');
-    if (!row) {
+        .select('cc.id','cc.name', 'cc.images', 'cc.status','cc.description', 'cc.created', 'cc.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','u.email as updatedBy')
+        .from('crab_class as cc')
+        .leftJoin('super_kingdom AS sk', 'cc.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'cc.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'cc.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'cc.sub_phylum', 'sp.id')
+        .leftJoin('users AS u', 'cc.updated_by', 'u.id');
+      if (!row) {
       throw new NotFoundError('No class found')
     }  
     this.transformList(row);  

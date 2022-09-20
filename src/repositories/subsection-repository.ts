@@ -13,10 +13,19 @@ export class SubSectionRepository {
   public async findById(id: number): Promise<SubSection> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select()
-      .from(this.TABLE)
-      .where({ id })
-      .first()
+       .select('ss.id','ss.name', 'ss.images', 'ss.status','ss.descriptssn', 'ss.created', 'ss.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section','u.email as updatedBy')
+      .from('sub_section as ss')
+      .leftJoin('super_kingdom AS sk', 'ss.super_kingdom', 'sk.id')
+      .leftJoin('kingdom AS k', 'ss.kingdom', 'k.id')
+      .leftJoin('phylum AS p', 'ss.phylum', 'p.id')
+      .leftJoin('sub_phylum AS sp', 'ss.sub_phylum', 'sp.id')
+      .leftJoin('crab_class AS cc', 'ss.crab_class', 'cc.id')
+      .leftJoin('crab_order AS co', 'ss.crab_order', 'co.id')
+      .leftJoin('infra_order AS io', 'ss.infra_order', 'io.id')
+      .leftJoin('crab_section AS cs', 'ss.crab_section', 'cs.id')
+      .leftJoin('users AS u', 'ss.updated_by', 'u.id')
+        .where('ss.id', '=', id)
+        .first()
 
     if (!row) {
       throw new NotFoundError('sub_section does not exist')
@@ -27,7 +36,17 @@ export class SubSectionRepository {
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .table(this.TABLE).select('*');
+      .select('ss.id','ss.name', 'ss.images', 'ss.status','ss.descriptssn', 'ss.created', 'ss.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section','u.email as updatedBy')
+      .from('sub_section as ss')
+      .leftJoin('super_kingdom AS sk', 'ss.super_kingdom', 'sk.id')
+      .leftJoin('kingdom AS k', 'ss.kingdom', 'k.id')
+      .leftJoin('phylum AS p', 'ss.phylum', 'p.id')
+      .leftJoin('sub_phylum AS sp', 'ss.sub_phylum', 'sp.id')
+      .leftJoin('crab_class AS cc', 'ss.crab_class', 'cc.id')
+      .leftJoin('crab_order AS co', 'ss.crab_order', 'co.id')
+      .leftJoin('infra_order AS io', 'ss.infra_order', 'io.id')
+      .leftJoin('crab_section AS cs', 'ss.crab_section', 'cs.id')
+      .leftJoin('users AS u', 'ss.updated_by', 'u.id');
     if (!row) {
       throw new NotFoundError('No sub_section found')
     }  

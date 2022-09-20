@@ -14,9 +14,10 @@ export class SuperKingdomRepository {
   public async findById(id: number): Promise<SuperKingdom> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select()
-      .from(this.TABLE)
-      .where({ id })
+        .select('sk.id','sk.name', 'sk.images', 'sk.status','sk.description', 'sk.created', 'sk.updated','u.email as updated_by')
+        .from('super_kingdom as sk')
+        .leftJoin('users AS u', 'sk.updated_by', 'u.id')
+        .where('sk.id', '=', id)
       .first()
 
     if (!row) {
@@ -28,7 +29,9 @@ export class SuperKingdomRepository {
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .table(this.TABLE).select('*');
+      .select('sk.id','sk.name', 'sk.images', 'sk.status','sk.description', 'sk.created', 'sk.updated','u.email as updated_by')
+      .from('super_kingdom as sk')
+      .leftJoin('users AS u', 'sk.updated_by', 'u.id')
     if (!row) {
       throw new NotFoundError('No SuperKingdom found')
     }  

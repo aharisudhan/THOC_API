@@ -20,12 +20,10 @@ export class UserController {
   }
 
   public async login(ctx: Context) {
-    ctx.body = {
-      accessToken: await this.manager.login(
+    ctx.body = await this.manager.login(
         ctx.request.body.email,
         ctx.request.body.password
       )
-    }
   }
 
   public async update(ctx: Context) {

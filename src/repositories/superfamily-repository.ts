@@ -13,9 +13,19 @@ export class SuperFamilyRepository {
   public async findById(id: number): Promise<SuperFamily> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select()
-      .from(this.TABLE)
-      .where({ id })
+        .select('sf.id','sf.name', 'sf.images', 'sf.status','sf.description', 'sf.created', 'sf.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection','u.email as updatedBy')
+        .from('super_family as sf')
+        .leftJoin('super_kingdom AS sk', 'sf.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'sf.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'sf.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'sf.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'sf.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 'sf.crab_order', 'co.id')
+        .leftJoin('infra_order AS io', 'sf.infra_order', 'io.id')
+        .leftJoin('crab_section AS cs', 'sf.crab_section', 'cs.id')
+        .leftJoin('sub_section AS ss', 'sf.sub_section', 'ss.id')
+        .leftJoin('users AS u', 'sf.updated_by', 'u.id')
+        .where('sf.id', '=', id)
       .first()
 
     if (!row) {
@@ -27,7 +37,18 @@ export class SuperFamilyRepository {
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .table(this.TABLE).select('*');
+      .select('sf.id','sf.name', 'sf.images', 'sf.status','sf.description', 'sf.created', 'sf.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection','u.email as updatedBy')
+        .from('super_family as sf')
+        .leftJoin('super_kingdom AS sk', 'sf.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'sf.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'sf.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'sf.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'sf.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 'sf.crab_order', 'co.id')
+        .leftJoin('infra_order AS io', 'sf.infra_order', 'io.id')
+        .leftJoin('crab_section AS cs', 'sf.crab_section', 'cs.id')
+        .leftJoin('sub_section AS ss', 'sf.sub_section', 'ss.id')
+        .leftJoin('users AS u', 'sf.updated_by', 'u.id');
     if (!row) {
       throw new NotFoundError('No super_family found')
     }  

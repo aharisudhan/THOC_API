@@ -13,9 +13,22 @@ export class GenusRepository {
   public async findById(id: number): Promise<Genus> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select()
-      .from(this.TABLE)
-      .where({ id })
+    .select('g.id','g.name', 'g.images', 'g.status','g.description', 'g.created', 'g.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sf.name as superFamily','f.name as family','sbf.name as subFamily','u.email as updatedBy')
+        .from('genus as g')
+        .leftJoin('super_kingdom AS sk', 'g.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'g.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'g.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'g.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'g.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 'g.crab_order', 'co.id')
+        .leftJoin('infra_order AS io', 'g.infra_order', 'io.id')
+        .leftJoin('crab_section AS cs', 'g.crab_section', 'cs.id')
+        .leftJoin('sub_section AS ss', 'g.sub_section', 'ss.id')
+        .leftJoin('super_family AS sf', 'g.super_family', 'sf.id')
+        .leftJoin('family AS f', 'g.family', 'f.id')
+        .leftJoin('sub_family AS sbf', 'g.sub_family', 'sbf.id')
+        .leftJoin('users AS u', 'g.updated_by', 'u.id')
+        .where('g.id', '=', id)
       .first()
 
     if (!row) {
@@ -26,11 +39,9 @@ export class GenusRepository {
   public async findByFamilyId(id: number): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select()
+      .select('name')
       .from(this.TABLE)
       .where({ "family": id })
-      .first()
-
     if (!row) {
       throw new NotFoundError('no genus found')
     }
@@ -40,7 +51,21 @@ export class GenusRepository {
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .table(this.TABLE).select('*');
+        .select('g.id','g.name', 'g.images', 'g.status','g.description', 'g.created', 'g.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sf.name as superFamily','f.name as family','sbf.name as subFamily','u.email as updatedBy')
+        .from('genus as g')
+        .leftJoin('super_kingdom AS sk', 'g.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'g.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'g.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'g.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'g.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 'g.crab_order', 'co.id')
+        .leftJoin('infra_order AS io', 'g.infra_order', 'io.id')
+        .leftJoin('crab_section AS cs', 'g.crab_section', 'cs.id')
+        .leftJoin('sub_section AS ss', 'g.sub_section', 'ss.id')
+        .leftJoin('super_family AS sf', 'g.super_family', 'sf.id')
+        .leftJoin('family AS f', 'g.family', 'f.id')
+        .leftJoin('sub_family AS sbf', 'g.sub_family', 'sbf.id')
+        .leftJoin('users AS u', 'g.updated_by', 'u.id');
     if (!row) {
       throw new NotFoundError('No genus found')
     }  
@@ -159,25 +184,25 @@ export class GenusRepository {
   private transform(row: any): Genus {
     return {
       id: row.id,
-      name: row.name,
-      description: row.description,
-      updated_by: row.updated_by,
-      superKingdom: row.super_kingdom,
-      kingdom: row.kingdom,
-      phylum: row.phylum,
-      subPhylum: row.sub_phylum,
-      crabClass: row.crab_class,
-      crabOrder: row.crab_order,
-      infraOrder: row.infra_order,
-      crabSection: row.crab_section,
-      subSection: row.sub_section,
-      superFamily: row.super_family,
-      family: row.family,
-      subFamily: row.sub_family,
-      status: row.status,
-      images: row.images,
-      created: row.created,
-      updated: row.updated,
+        name: row.name,
+        description: row.description,
+        updated_by: row.updated_by,
+        status: row.status,
+        superKingdom: row.super_kingdom,
+        kingdom: row.kingdom,
+        phylum: row.phylum,
+        subPhylum: row.sub_phylum,
+        crabClass: row.crab_class,
+        crabOrder: row.crab_order,
+        infraOrder: row.infra_order,
+        crabSection: row.crab_section,
+        subSection: row.sub_section,
+        superFamily: row.super_family,
+        family: row.family,
+        subFamily: row.sub_family,
+        images: row.images,
+        created: row.created,
+        updated: row.updated
     }
   }
   

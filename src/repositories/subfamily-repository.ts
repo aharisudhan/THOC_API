@@ -13,9 +13,21 @@ export class SubFamilyRepository {
   public async findById(id: number): Promise<SubFamily> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select()
-      .from(this.TABLE)
-      .where({ id })
+      .select('sbf.id','sbf.name', 'sbf.images', 'sbf.status','sbf.description', 'sbf.created', 'sbf.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sbf.name as superFamily','u.email as updatedBy')
+        .from('sub_family as sbf')
+        .leftJoin('super_kingdom AS sk', 'sbf.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'sbf.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'sbf.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'sbf.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'sbf.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 'sbf.crab_order', 'co.id')
+        .leftJoin('infra_order AS io', 'sbf.infra_order', 'io.id')
+        .leftJoin('crab_section AS cs', 'sbf.crab_section', 'cs.id')
+        .leftJoin('sub_section AS ss', 'sbf.sub_section', 'ss.id')
+        .leftJoin('super_family AS sf', 'sbf.super_family', 'sf.id')
+        .leftJoin('family AS f', 'sbf.family', 'f.id')
+        .leftJoin('users AS u', 'sbf.updated_by', 'u.id')
+        .where('sbf.id', '=', id)
       .first()
 
     if (!row) {
@@ -27,7 +39,20 @@ export class SubFamilyRepository {
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .table(this.TABLE).select('*');
+      .select('sbf.id','sbf.name', 'sbf.images', 'sbf.status','sbf.description', 'sbf.created', 'sbf.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sbf.name as superFamily','u.email as updatedBy')
+        .from('sub_family as sbf')
+        .leftJoin('super_kingdom AS sk', 'sbf.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'sbf.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'sbf.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'sbf.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'sbf.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 'sbf.crab_order', 'co.id')
+        .leftJoin('infra_order AS io', 'sbf.infra_order', 'io.id')
+        .leftJoin('crab_section AS cs', 'sbf.crab_section', 'cs.id')
+        .leftJoin('sub_section AS ss', 'sbf.sub_section', 'ss.id')
+        .leftJoin('super_family AS sf', 'sbf.super_family', 'sf.id')
+        .leftJoin('family AS f', 'sbf.family', 'f.id')
+        .leftJoin('users AS u', 'sbf.updated_by', 'u.id');
     if (!row) {
       throw new NotFoundError('No sub_family found')
     }  

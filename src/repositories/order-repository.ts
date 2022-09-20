@@ -13,9 +13,15 @@ export class CrabOrderRepository {
   public async findById(id: number): Promise<CrabOrder> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select()
-      .from(this.TABLE)
-      .where({ id })
+      .select('co.id','co.name', 'co.images', 'co.status','co.description', 'co.created', 'co.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','u.email as updatedBy')
+        .from('crab_order as co')
+        .leftJoin('super_kingdom AS sk', 'co.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'co.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'co.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'co.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'co.crab_class', 'cc.id')
+        .leftJoin('users AS u', 'co.updated_by', 'u.id')
+        .where('co.id', '=', id)
       .first()
 
     if (!row) {
@@ -27,8 +33,15 @@ export class CrabOrderRepository {
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .table(this.TABLE).select('*');
-    if (!row) {
+        .select('co.id','co.name', 'co.images', 'co.status','co.description', 'co.created', 'co.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','u.email as updatedBy')
+        .from('crab_order as co')
+        .leftJoin('super_kingdom AS sk', 'co.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'co.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'co.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'co.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'co.crab_class', 'cc.id')
+        .leftJoin('users AS u', 'co.updated_by', 'u.id');
+      if (!row) {
       throw new NotFoundError('No order found')
     }  
     this.transformList(row);  

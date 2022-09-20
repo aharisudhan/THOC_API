@@ -13,9 +13,13 @@ export class SubPhylumRepository {
   public async findById(id: number): Promise<SubPhylum> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select()
-      .from(this.TABLE)
-      .where({ id })
+    .select('sp.id','sp.name', 'sp.images', 'sp.status','sp.description', 'sp.created', 'sp.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','u.email as updatedBy')
+        .from('sub_phylum as sp')
+        .leftJoin('super_kingdom AS sk', 'sp.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'sp.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'sp.phylum', 'p.id')
+        .leftJoin('users AS u', 'sp.updated_by', 'u.id')
+        .where('sp.id', '=', id)
       .first()
 
     if (!row) {
@@ -27,8 +31,13 @@ export class SubPhylumRepository {
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .table(this.TABLE).select('*');
-    if (!row) {
+        .select('sp.id','sp.name', 'sp.images', 'sp.status','sp.description', 'sp.created', 'sp.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','u.email as updatedBy')
+        .from('sub_phylum as sp')
+        .leftJoin('super_kingdom AS sk', 'sp.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'sp.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'sp.phylum', 'p.id')
+        .leftJoin('users AS u', 'sp.updated_by', 'u.id');
+      if (!row) {
       throw new NotFoundError('No sub_phylum found')
     }  
     this.transformList(row);  

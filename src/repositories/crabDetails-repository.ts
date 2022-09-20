@@ -13,9 +13,24 @@ export class CrabDetailsRepository {
   public async findById(id: number): Promise<CrabDetails> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select()
-      .from(this.TABLE)
-      .where({ id })
+      .select('cd.id','cd.name', 'cd.images', 'cd.status','cd.description', 'cd.created', 'cd.updated','cd.identification','cd.anotomy','cd.lifecycle', 'cd.molting', 'cd.maling', 'cd.spawning','cd.spawning','cd.crab_dieseases','cd.hard_shell_crabing','cd.soft_shell_crabing','cd.crab_fossil','cd.regional_crabbing_info','cd.crabing_industry','cd.internet_links','cd.faq','cd.books_and_resources','cd.biological_information', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sf.name as superFamily','f.name as family','sbf.name as subFamily','g.name as genus','s.name as species','u.email as updatedBy')
+        .from('crab_details as cd')
+        .leftJoin('super_kingdom AS sk', 'cd.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'cd.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'cd.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'cd.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'cd.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 'cd.crab_order', 'co.id')
+        .leftJoin('infra_order AS io', 'cd.infra_order', 'io.id')
+        .leftJoin('crab_section AS cs', 'cd.crab_section', 'cs.id')
+        .leftJoin('sub_section AS ss', 'cd.sub_section', 'ss.id')
+        .leftJoin('super_family AS sf', 'cd.super_family', 'sf.id')
+        .leftJoin('family AS f', 'cd.family', 'f.id')
+        .leftJoin('sub_family AS sbf', 'cd.family', 'sbf.id')
+        .leftJoin('genus AS g', 'cd.genus', 'g.id')
+        .leftJoin('species AS s', 'cd.species', 's.id')
+        .leftJoin('users AS u', 'cd.updated_by', 'u.id')
+        .where('cd.id', '=', id)
       .first()
 
     if (!row) {
@@ -27,7 +42,23 @@ export class CrabDetailsRepository {
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .table(this.TABLE).select('*');
+      .select('cd.id','cd.name', 'cd.images', 'cd.status','cd.description', 'cd.created', 'cd.updated','cd.identification','cd.anotomy','cd.lifecycle', 'cd.molting', 'cd.maling', 'cd.spawning','cd.spawning','cd.crab_dieseases','cd.hard_shell_crabing','cd.soft_shell_crabing','cd.crab_fossil','cd.regional_crabbing_info','cd.crabing_industry','cd.internet_links','cd.faq','cd.books_and_resources','cd.biological_information', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sf.name as superFamily','f.name as family','sbf.name as subFamily','g.name as genus','s.name as species','u.email as updatedBy')
+        .from('crab_details as cd')
+        .leftJoin('super_kingdom AS sk', 'cd.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'cd.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'cd.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'cd.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'cd.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 'cd.crab_order', 'co.id')
+        .leftJoin('infra_order AS io', 'cd.infra_order', 'io.id')
+        .leftJoin('crab_section AS cs', 'cd.crab_section', 'cs.id')
+        .leftJoin('sub_section AS ss', 'cd.sub_section', 'ss.id')
+        .leftJoin('super_family AS sf', 'cd.super_family', 'sf.id')
+        .leftJoin('family AS f', 'cd.family', 'f.id')
+        .leftJoin('sub_family AS sbf', 'cd.family', 'sbf.id')
+        .leftJoin('genus AS g', 'cd.genus', 'g.id')
+        .leftJoin('species AS s', 'cd.species', 's.id')
+        .leftJoin('users AS u', 'cd.updated_by', 'u.id');
     if (!row) {
       throw new NotFoundError('No crab_details found')
     }  
@@ -41,6 +72,7 @@ export class CrabDetailsRepository {
     crabDetails.status = 'active'
     const conn = await this.db.getConnection()
     try{
+       
       const result = await conn.table(this.TABLE).insert({
           name: crabDetails.name,
           images: crabDetails.images,

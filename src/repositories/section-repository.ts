@@ -13,10 +13,18 @@ export class SectionRepository {
   public async findById(id: number): Promise<CrabSection> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select()
-      .from(this.TABLE)
-      .where({ id })
-      .first()
+        .select('cs.id','cs.name', 'cs.images', 'cs.status','cs.descriptcsn', 'cs.created', 'cs.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder','u.email as updatedBy')
+        .from('crab_section as cs')
+        .leftJoin('super_kingdom AS sk', 'cs.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'cs.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'cs.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'cs.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'cs.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 'cs.crab_order', 'co.id')
+        .leftJoin('infra_order AS io', 'cs.infra_order', 'io.id')
+        .leftJoin('users AS u', 'cs.updated_by', 'u.id')
+        .where('cs.id', '=', id)
+        .first()
 
     if (!row) {
       throw new NotFoundError('section does not exist')
@@ -27,7 +35,16 @@ export class SectionRepository {
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .table(this.TABLE).select('*');
+      .select('cs.id','cs.name', 'cs.images', 'cs.status','cs.descriptcsn', 'cs.created', 'cs.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder','u.email as updatedBy')
+        .from('crab_section as cs')
+        .leftJoin('super_kingdom AS sk', 'cs.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'cs.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'cs.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'cs.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'cs.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 'cs.crab_order', 'co.id')
+        .leftJoin('infra_order AS io', 'cs.infra_order', 'io.id')
+        .leftJoin('users AS u', 'cs.updated_by', 'u.id');
     if (!row) {
       throw new NotFoundError('No section found')
     }  

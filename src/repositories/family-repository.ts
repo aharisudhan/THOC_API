@@ -13,9 +13,20 @@ export class FamilyRepository {
   public async findById(id: number): Promise<Family> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select()
-      .from(this.TABLE)
-      .where({ id })
+       .select('f.id','f.name', 'f.images', 'f.status','f.description', 'f.created', 'f.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sf.name as superFamily','u.email as updatedBy')
+        .from('family as f')
+        .leftJoin('super_kingdom AS sk', 'f.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'f.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'f.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'f.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'f.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 'f.crab_order', 'co.id')
+        .leftJoin('infra_order AS io', 'f.infra_order', 'io.id')
+        .leftJoin('crab_section AS cs', 'f.crab_section', 'cs.id')
+        .leftJoin('sub_section AS ss', 'f.sub_section', 'ss.id')
+        .leftJoin('super_family AS sf', 'f.super_family', 'sf.id')
+        .leftJoin('users AS u', 'f.updated_by', 'u.id')
+        .where('f.id', '=', id)
       .first()
 
     if (!row) {
@@ -27,7 +38,19 @@ export class FamilyRepository {
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .table(this.TABLE).select('*');
+      .select('f.id','f.name', 'f.images', 'f.status','f.description', 'f.created', 'f.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sf.name as superFamily','u.email as updatedBy')
+        .from('family as f')
+        .leftJoin('super_kingdom AS sk', 'f.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'f.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'f.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'f.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'f.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 'f.crab_order', 'co.id')
+        .leftJoin('infra_order AS io', 'f.infra_order', 'io.id')
+        .leftJoin('crab_section AS cs', 'f.crab_section', 'cs.id')
+        .leftJoin('sub_section AS ss', 'f.sub_section', 'ss.id')
+        .leftJoin('super_family AS sf', 'f.super_family', 'sf.id')
+        .leftJoin('users AS u', 'f.updated_by', 'u.id');
     if (!row) {
       throw new NotFoundError('No family found')
     }  
@@ -149,24 +172,24 @@ export class FamilyRepository {
 
   private transform(row: any): Family {
     return {
-      id: row.id,
-      name: row.name,
-      description: row.description,
-      updated_by: row.updated_by,
-      superKingdom: row.super_kingdom,
-      kingdom: row.kingdom,
-      phylum: row.phylum,
-      subPhylum: row.sub_phylum,
-      crabClass: row.crab_class,
-      crabOrder: row.crab_order,
-      infraOrder: row.infra_order,
-      crabSection: row.crab_section,
-      subSection: row.sub_section,
-      superFamily: row.super_family,
-      status: row.status,
-      images: row.images,
-      created: row.created,
-      updated: row.updated,
+        id: row.id,
+        name: row.name,
+        description: row.description,
+        updated_by: row.updated_by,
+        status: row.status,
+        superKingdom: row.super_kingdom,
+        kingdom: row.kingdom,
+        phylum: row.phylum,
+        subPhylum: row.sub_phylum,
+        crabClass: row.crab_class,
+        crabOrder: row.crab_order,
+        infraOrder: row.infra_order,
+        crabSection: row.crab_section,
+        subSection: row.sub_section,
+        superFamily: row.super_family,
+        images: row.images,
+        created: row.created,
+        updated: row.updated
     }
   }
   

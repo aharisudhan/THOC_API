@@ -1,4 +1,5 @@
 import { User } from '../entities'
+import { LoginInfo } from '../entities/login_info'
 import { ValidationError } from '../errors'
 import { Authenticator } from '../lib/authentication'
 import { Hasher } from '../lib/hasher'
@@ -33,7 +34,7 @@ export class UserManager {
     return this.repo.insert(user)
   }
 
-  public async login(email: string, password: string): Promise<string> {
+  public async login(email: string, password: string): Promise<LoginInfo> {
     const user = await this.repo.findByEmail(email)
 
     if (await this.hasher.verifyPassword(password, user.password)) {

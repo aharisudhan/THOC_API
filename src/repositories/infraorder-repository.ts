@@ -13,9 +13,16 @@ export class InfraOrderRepository {
   public async findById(id: number): Promise<InfraOrder> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select()
-      .from(this.TABLE)
-      .where({ id })
+        .select('io.id','io.name', 'io.images', 'io.status','io.description', 'io.created', 'io.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order','u.email as updatedBy')
+        .from('infra_order as io')
+        .leftJoin('super_kingdom AS sk', 'io.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'io.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'io.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'io.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'io.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 'io.crab_order', 'co.id')
+        .leftJoin('users AS u', 'io.updated_by', 'u.id')
+        .where('io.id', '=', id)
       .first()
 
     if (!row) {
@@ -27,7 +34,15 @@ export class InfraOrderRepository {
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .table(this.TABLE).select('*');
+      .select('io.id','io.name', 'io.images', 'io.status','io.description', 'io.created', 'io.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order','u.email as updatedBy')
+        .from('infra_order as io')
+        .leftJoin('super_kingdom AS sk', 'io.super_kingdom', 'sk.id')
+        .leftJoin('kingdom AS k', 'io.kingdom', 'k.id')
+        .leftJoin('phylum AS p', 'io.phylum', 'p.id')
+        .leftJoin('sub_phylum AS sp', 'io.sub_phylum', 'sp.id')
+        .leftJoin('crab_class AS cc', 'io.crab_class', 'cc.id')
+        .leftJoin('crab_order AS co', 'io.crab_order', 'co.id')
+        .leftJoin('users AS u', 'io.updated_by', 'u.id');
     if (!row) {
       throw new NotFoundError('No infra_order found')
     }  
