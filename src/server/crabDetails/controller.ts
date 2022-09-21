@@ -59,7 +59,7 @@ export class  CrabDetailsController {
   public async getById(ctx: Context) {
     const id = ctx.params.id;
     const  crabDetails = await this.manager.findById(id)
-    ctx.body = new  crabDetailsModel(crabDetails)
+    ctx.body = crabDetails
     ctx.status = 200
   }
 

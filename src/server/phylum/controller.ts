@@ -59,7 +59,7 @@ export class  PhylumController {
   public async getById(ctx: Context) {
     const id = ctx.params.id;
     const  phylum = await this.manager.findById(id)
-    ctx.body = new  PhylumModel( phylum)
+    ctx.body = phylum
     ctx.status = 200
   }
 

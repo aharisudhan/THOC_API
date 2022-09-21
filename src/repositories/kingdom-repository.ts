@@ -10,10 +10,10 @@ export class KingdomRepository {
     this.db = db
   }
 
-  public async findById(id: number): Promise<Kingdom> {
+  public async findById(id: number): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-        .select('k.id','k.name', 'k.images', 'k.status','k.description', 'k.created', 'k.updated', 'sk.name as superKingdom','u.email as updatedBy')
+        .select('k.*', 'sk.name as super_kingdom_name','u.email as updated_by_name')
         .from('kingdom as k')
         .leftJoin('super_kingdom AS sk', 'k.super_kingdom', 'sk.id')
         .leftJoin('users AS u', 'k.updated_by', 'u.id')
@@ -22,13 +22,14 @@ export class KingdomRepository {
     if (!row) {
       throw new NotFoundError('Kingdom does not exist')
     }
-    return this.transform(row)
+    this.transform(row);
+    return row; 
   }
 
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select('k.id','k.name', 'k.images', 'k.status','k.description', 'k.created', 'k.updated', 'sk.name as superKingdom','u.email as updatedBy')
+        .select('k.*', 'sk.name as super_kingdom_name','u.email as updated_by_name')
         .from('kingdom as k')
         .leftJoin('super_kingdom AS sk', 'k.super_kingdom', 'sk.id')
         .leftJoin('users AS u', 'k.updated_by', 'u.id');

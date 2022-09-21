@@ -10,10 +10,10 @@ export class SubFamilyRepository {
     this.db = db
   }
 
-  public async findById(id: number): Promise<SubFamily> {
+  public async findById(id: number): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select('sbf.id','sbf.name', 'sbf.images', 'sbf.status','sbf.description', 'sbf.created', 'sbf.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sbf.name as superFamily','u.email as updatedBy')
+      .select('sbf.*','sk.name as super_kingdom_name', 'k.name as kingdom','p.name as phylum','sp.name as sub_phylum ','cc.name as crab_class','co.name as crab_order_name', 'io.name as infra_order _name', 'cs.name as crab_section_name', 'ss.name as sub_section_name', 'sbf.name as super_family _name', 'f.name as family ','u.email as updated_by_name' )
         .from('sub_family as sbf')
         .leftJoin('super_kingdom AS sk', 'sbf.super_kingdom', 'sk.id')
         .leftJoin('kingdom AS k', 'sbf.kingdom', 'k.id')
@@ -33,13 +33,14 @@ export class SubFamilyRepository {
     if (!row) {
       throw new NotFoundError('sub_family does not exist')
     }
-    return this.transform(row)
+    this.transform(row)
+    return row; 
   }
 
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select('sbf.id','sbf.name', 'sbf.images', 'sbf.status','sbf.description', 'sbf.created', 'sbf.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sbf.name as superFamily','u.email as updatedBy')
+      .select('sbf.*','sk.name as super_kingdom_name', 'k.name as kingdom','p.name as phylum','sp.name as sub_phylum ','cc.name as crab_class','co.name as crab_order_name', 'io.name as infra_order _name', 'cs.name as crab_section_name', 'ss.name as sub_section_name', 'sbf.name as super_family _name', 'f.name as family ','u.email as updated_by_name' )
         .from('sub_family as sbf')
         .leftJoin('super_kingdom AS sk', 'sbf.super_kingdom', 'sk.id')
         .leftJoin('kingdom AS k', 'sbf.kingdom', 'k.id')

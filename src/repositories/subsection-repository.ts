@@ -13,7 +13,7 @@ export class SubSectionRepository {
   public async findById(id: number): Promise<SubSection> {
     const conn = await this.db.getConnection()
     const row = await conn
-       .select('ss.id','ss.name', 'ss.images', 'ss.status','ss.descriptssn', 'ss.created', 'ss.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section','u.email as updatedBy')
+       .select('ss.*', 'sk.name as super_kingdom_name',  'k.name as kingdom_name', 'p.name as phylum_name', 'sp.name as sub_phylum_name', 'cc.name as crab_class_name', 'co.name as crab_order_name',  'io.name as infra_order_name',  'cs.name as crab_section_name', 'u.email as updated_by_name')
       .from('sub_section as ss')
       .leftJoin('super_kingdom AS sk', 'ss.super_kingdom', 'sk.id')
       .leftJoin('kingdom AS k', 'ss.kingdom', 'k.id')
@@ -30,13 +30,14 @@ export class SubSectionRepository {
     if (!row) {
       throw new NotFoundError('sub_section does not exist')
     }
-    return this.transform(row)
+    this.transform(row)
+    return row 
   }
 
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select('ss.id','ss.name', 'ss.images', 'ss.status','ss.descriptssn', 'ss.created', 'ss.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section','u.email as updatedBy')
+      .select('ss.*', 'sk.name as super_kingdom_name',  'k.name as kingdom_name', 'p.name as phylum_name', 'sp.name as sub_phylum_name', 'cc.name as crab_class_name', 'co.name as crab_order_name',  'io.name as infra_order_name',  'cs.name as crab_section_name', 'u.email as updated_by_name')
       .from('sub_section as ss')
       .leftJoin('super_kingdom AS sk', 'ss.super_kingdom', 'sk.id')
       .leftJoin('kingdom AS k', 'ss.kingdom', 'k.id')

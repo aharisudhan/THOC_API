@@ -59,7 +59,7 @@ export class  SubPhylumController {
   public async getById(ctx: Context) {
     const id = ctx.params.id;
     const  subPhylum = await this.manager.findById(id)
-    ctx.body = new  SubPhylumModel( subPhylum)
+    ctx.body = subPhylum
     ctx.status = 200
   }
 

@@ -10,10 +10,10 @@ export class CrabClassRepository {
     this.db = db
   }
 
-  public async findById(id: number): Promise<CrabClass> {
+  public async findById(id: number): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select('cc.id','cc.name', 'cc.images', 'cc.status','cc.description', 'cc.created', 'cc.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','u.email as updatedBy')
+      .select('cc.*','sk.name as super_kingdom_name', 'k.name as kingdom_name','p.name as phylum_name','sp.name as sub_phylum_name','u.email as updated_by_name')
         .from('crab_class as cc')
         .leftJoin('super_kingdom AS sk', 'cc.super_kingdom', 'sk.id')
         .leftJoin('kingdom AS k', 'cc.kingdom', 'k.id')
@@ -26,13 +26,14 @@ export class CrabClassRepository {
     if (!row) {
       throw new NotFoundError('class does not exist')
     }
-    return this.transform(row)
+    this.transform(row);
+    return row
   }
 
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-        .select('cc.id','cc.name', 'cc.images', 'cc.status','cc.description', 'cc.created', 'cc.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','u.email as updatedBy')
+        .select('cc.*','sk.name as super_kingdom_name', 'k.name as kingdom_name','p.name as phylum_name','sp.name as sub_phylum_name','u.email as updated_by_name')
         .from('crab_class as cc')
         .leftJoin('super_kingdom AS sk', 'cc.super_kingdom', 'sk.id')
         .leftJoin('kingdom AS k', 'cc.kingdom', 'k.id')
@@ -98,9 +99,7 @@ export class CrabClassRepository {
           }
           throw err
         }
-  }
-  
-  
+  }  
  public async updateStatus(id: number, status: string): Promise<void> {
     const conn = await this.db.getConnection()
     try {

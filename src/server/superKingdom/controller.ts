@@ -59,7 +59,7 @@ export class SuperKingdomController {
   public async getById(ctx: Context) {
     const id = ctx.params.id;
     const superKingdom = await this.manager.findById(id)
-    ctx.body = new SuperKingdomModel(superKingdom)
+    ctx.body = superKingdom
     ctx.status = 200
   }
 

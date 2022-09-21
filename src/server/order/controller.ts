@@ -59,7 +59,7 @@ export class  OrderController {
   public async getById(ctx: Context) {
     const id = ctx.params.id;
     const  crabOrder = await this.manager.findById(id)
-    ctx.body = new  OrderModel( crabOrder)
+    ctx.body = crabOrder
     ctx.status = 200
   }
 

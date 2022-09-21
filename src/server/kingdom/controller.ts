@@ -59,7 +59,7 @@ export class  KingdomController {
   public async getById(ctx: Context) {
     const id = ctx.params.id;
     const  Kingdom = await this.manager.findById(id)
-    ctx.body = new  KingdomModel( Kingdom)
+    ctx.body =  Kingdom
     ctx.status = 200
   }
 

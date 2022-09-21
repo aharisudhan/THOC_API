@@ -59,7 +59,7 @@ export class  InfraOrderController {
   public async getById(ctx: Context) {
     const id = ctx.params.id;
     const  crabInfraOrder = await this.manager.findById(id)
-    ctx.body = new  InfraOrderModel( crabInfraOrder)
+    ctx.body =crabInfraOrder
     ctx.status = 200
   }
 

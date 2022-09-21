@@ -10,10 +10,10 @@ export class SuperFamilyRepository {
     this.db = db
   }
 
-  public async findById(id: number): Promise<SuperFamily> {
+  public async findById(id: number): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-        .select('sf.id','sf.name', 'sf.images', 'sf.status','sf.description', 'sf.created', 'sf.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection','u.email as updatedBy')
+        .select('sf.*', 'sk.name as super_kingdom_name', 'k.name as kingdom_name','p.name as phylum_name','sp.name as sub_phylum_name','cc.name as crab_class_name','co.name as crab_order_name', 'io.name as infra_order_name', 'cs.name as crab_section_name', 'ss.name as sub_section_name','u.email as updated_by_name')
         .from('super_family as sf')
         .leftJoin('super_kingdom AS sk', 'sf.super_kingdom', 'sk.id')
         .leftJoin('kingdom AS k', 'sf.kingdom', 'k.id')
@@ -31,13 +31,14 @@ export class SuperFamilyRepository {
     if (!row) {
       throw new NotFoundError('super_family does not exist')
     }
-    return this.transform(row)
+    this.transform(row)
+    return row 
   }
 
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select('sf.id','sf.name', 'sf.images', 'sf.status','sf.description', 'sf.created', 'sf.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection','u.email as updatedBy')
+        .select('sf.*', 'sk.name as super_kingdom_name', 'k.name as kingdom_name','p.name as phylum_name','sp.name as sub_phylum_name','cc.name as crab_class_name','co.name as crab_order_name', 'io.name as infra_order_name', 'cs.name as crab_section_name', 'ss.name as sub_section_name','u.email as updated_by_name')
         .from('super_family as sf')
         .leftJoin('super_kingdom AS sk', 'sf.super_kingdom', 'sk.id')
         .leftJoin('kingdom AS k', 'sf.kingdom', 'k.id')

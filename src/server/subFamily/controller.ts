@@ -59,7 +59,7 @@ export class  SubFamilyController {
   public async getById(ctx: Context) {
     const id = ctx.params.id;
     const  subFamily = await this.manager.findById(id)
-    ctx.body = new  SubFamilyModel(subFamily)
+    ctx.body = subFamily
     ctx.status = 200
   }
 

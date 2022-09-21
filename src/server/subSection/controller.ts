@@ -59,7 +59,7 @@ export class  SubSectionController {
   public async getById(ctx: Context) {
     const id = ctx.params.id;
     const  crabSection = await this.manager.findById(id)
-    ctx.body = new  SubSectionModel( crabSection)
+    ctx.body =  crabSection
     ctx.status = 200
   }
 

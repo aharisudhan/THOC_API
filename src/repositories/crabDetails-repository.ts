@@ -10,10 +10,10 @@ export class CrabDetailsRepository {
     this.db = db
   }
 
-  public async findById(id: number): Promise<CrabDetails> {
+  public async findById(id: number): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select('cd.id','cd.name', 'cd.images', 'cd.status','cd.description', 'cd.created', 'cd.updated','cd.identification','cd.anotomy','cd.lifecycle', 'cd.molting', 'cd.maling', 'cd.spawning','cd.spawning','cd.crab_dieseases','cd.hard_shell_crabing','cd.soft_shell_crabing','cd.crab_fossil','cd.regional_crabbing_info','cd.crabing_industry','cd.internet_links','cd.faq','cd.books_and_resources','cd.biological_information', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sf.name as superFamily','f.name as family','sbf.name as subFamily','g.name as genus','s.name as species','u.email as updatedBy')
+      .select('cd.*','sk.name  as super_kingdom_name', 'k.name  as kingdom_name','p.name  as phylum_name','sp.name  as sub_phylum_name','cc.name  as crab_class_name','co.name  as crab_order_name', 'io.name  as infra_order_name', 'cs.name  as crab_section_name', 'ss.name  as sub_section_name', 'sf.name  as super_family_name','f.name  as family_name','sbf.name  as sub_family_name','g.name  as genus_name','s.name  as species_name','u.email as updated_by_name ')
         .from('crab_details as cd')
         .leftJoin('super_kingdom AS sk', 'cd.super_kingdom', 'sk.id')
         .leftJoin('kingdom AS k', 'cd.kingdom', 'k.id')
@@ -36,13 +36,14 @@ export class CrabDetailsRepository {
     if (!row) {
       throw new NotFoundError('crab_details does not exist')
     }
-    return this.transform(row)
+    this.transform(row)
+    return row;
   }
 
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select('cd.id','cd.name', 'cd.images', 'cd.status','cd.description', 'cd.created', 'cd.updated','cd.identification','cd.anotomy','cd.lifecycle', 'cd.molting', 'cd.maling', 'cd.spawning','cd.spawning','cd.crab_dieseases','cd.hard_shell_crabing','cd.soft_shell_crabing','cd.crab_fossil','cd.regional_crabbing_info','cd.crabing_industry','cd.internet_links','cd.faq','cd.books_and_resources','cd.biological_information', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sf.name as superFamily','f.name as family','sbf.name as subFamily','g.name as genus','s.name as species','u.email as updatedBy')
+        .select('cd.*','sk.name  as super_kingdom_name', 'k.name  as kingdom_name','p.name  as phylum_name','sp.name  as sub_phylum_name','cc.name  as crab_class_name','co.name  as crab_order_name', 'io.name  as infra_order_name', 'cs.name  as crab_section_name', 'ss.name  as sub_section_name', 'sf.name  as super_family_name','f.name  as family_name','sbf.name  as sub_family_name','g.name  as genus_name','s.name  as species_name','u.email as updated_by_name ')
         .from('crab_details as cd')
         .leftJoin('super_kingdom AS sk', 'cd.super_kingdom', 'sk.id')
         .leftJoin('kingdom AS k', 'cd.kingdom', 'k.id')

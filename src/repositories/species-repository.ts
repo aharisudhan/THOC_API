@@ -10,10 +10,10 @@ export class SpeciesRepository {
     this.db = db
   }
 
-  public async findById(id: number): Promise<Species> {
+  public async findById(id: number): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select('s.id','s.name', 's.images', 's.status','s.description', 's.created', 's.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sf.name as superFamily','f.name as family','sbf.name as subFamily','g.name as genus','u.email as updatedBy')
+      .select('s.*','sk.name as super_kingdom_name', 'k.name as kingdom_name','p.name as phylum_name','sp.name as sub_phylum_name','cc.name as crab_class_name','co.name as crab_order_name', 'io.name as infra_order_name', 'cs.name as crab_section_name', 'ss.name as sub_section_name', 'sf.name as super_family_name','f.name as family_name','sbf.name as family_name','g.name as genus_name','u.email as updated_by_name')
         .from('species as s')
         .leftJoin('super_kingdom AS sk', 's.super_kingdom', 'sk.id')
         .leftJoin('kingdom AS k', 's.kingdom', 'k.id')
@@ -35,12 +35,13 @@ export class SpeciesRepository {
     if (!row) {
       throw new NotFoundError('species does not exist')
     }
-    return this.transform(row)
+    this.transform(row)
+    return row; 
   }
   public async findByFamilyAndGenusId(familyId: number, genusId: number): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select('name')
+      .select('name','id')
       .from(this.TABLE)
       .where({ "family": familyId, "genus": genusId })
 
@@ -53,7 +54,7 @@ export class SpeciesRepository {
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
-      .select('s.id','s.name', 's.images', 's.status','s.description', 's.created', 's.updated', 'sk.name as superKingdom', 'k.name as kingdom','p.name as phylum','sp.name as subPhylum','cc.name as class','co.name as order', 'io.name as infraOrder', 'cs.name as section', 'ss.name as subSection', 'sf.name as superFamily','f.name as family','sbf.name as subFamily','g.name as genus','u.email as updatedBy')
+      .select('s.*','sk.name as super_kingdom_name', 'k.name as kingdom_name','p.name as phylum_name','sp.name as sub_phylum_name','cc.name as crab_class_name','co.name as crab_order_name', 'io.name as infra_order_name', 'cs.name as crab_section_name', 'ss.name as sub_section_name', 'sf.name as super_family_name','f.name as family_name','sbf.name as family_name','g.name as genus_name','u.email as updated_by_name')
         .from('species as s')
         .leftJoin('super_kingdom AS sk', 's.super_kingdom', 'sk.id')
         .leftJoin('kingdom AS k', 's.kingdom', 'k.id')

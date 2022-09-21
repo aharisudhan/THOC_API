@@ -59,7 +59,7 @@ export class  SuperFamilyController {
   public async getById(ctx: Context) {
     const id = ctx.params.id;
     const  superFamily = await this.manager.findById(id)
-    ctx.body = new  SuperFamilyModel( superFamily)
+    ctx.body = superFamily
     ctx.status = 200
   }
 

@@ -15,7 +15,7 @@ export class FileUpload  {
       let fileList:any[] = [];
       let countVal = 0;
       const uploadedFilePath = process.env.UPLOADED_FILE_PATH;
-      const fullpath = uploadedFilePath+folderPath;
+      const fullpath = uploadedFilePath+folderPath+"/"+fileName;
 
       for (let file of files) {
         countVal++;

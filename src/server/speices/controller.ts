@@ -59,7 +59,7 @@ export class  SpeciesController {
   public async getById(ctx: Context) {
     const id = ctx.params.id;
     const  species = await this.manager.findById(id)
-    ctx.body = new  SpeciesModel(species)
+    ctx.body = species
     ctx.status = 200
   }
   public async getByFamilyAndGenusId(ctx: Context) {
