@@ -4,8 +4,8 @@ import { MySql } from './lib/database'
 import { BCryptHasher, Hasher } from './lib/hasher'
 import { FileUpload } from './lib/file_upload'
 import { HealthMonitor } from './lib/health'
-import {  SuperKingdomManager, KingdomManager, UserManager, PhylumManager, SubPhylumManager, CrabClassManager,CrabOrderManager, InfraOrderManager,SubSectionManager, SuperFamilyManager, FamilyManager, SubFamilyManager, GenusManager, SpeciesManager, CrabSectionManager, CrabDetailsManager } from './managers'
-import {  SuperKingdomRepository, KingdomRepository, UserRepository, PhylumRepository, SubPhylumRepository, CrabClassRepository, CrabOrderRepository, InfraOrderRepository, SubSectionRepository, SuperFamilyRepository, FamilyRepository, SubFamilyRepository, GenusRepository, SpeciesRepository, SectionRepository, CrabDetailsRepository } from './repositories'
+import {  SuperKingdomManager, KingdomManager, UserManager, PhylumManager, SubPhylumManager, CrabClassManager,CrabOrderManager, InfraOrderManager,SubSectionManager, SuperFamilyManager, FamilyManager, SubFamilyManager, GenusManager, SpeciesManager, CrabSectionManager, CrabDetailsManager, CrabOfTheDayManager } from './managers'
+import {  SuperKingdomRepository, KingdomRepository, UserRepository, PhylumRepository, SubPhylumRepository, CrabClassRepository, CrabOrderRepository, InfraOrderRepository, SubSectionRepository, SuperFamilyRepository, FamilyRepository, SubFamilyRepository, GenusRepository, SpeciesRepository, SectionRepository, CrabDetailsRepository, CrabOfTheDayRepository } from './repositories'
 
 export interface ServiceContainer {
   health: HealthMonitor
@@ -32,6 +32,7 @@ export interface ServiceContainer {
     genus:GenusRepository
     species:SpeciesRepository
     crabDetails:CrabDetailsRepository
+    crabOfTheDay:CrabOfTheDayRepository
   }
   managers: {
     user: UserManager
@@ -50,6 +51,7 @@ export interface ServiceContainer {
     genus: GenusManager
     species: SpeciesManager
     crabDetails: CrabDetailsManager
+    crabOfTheDay: CrabOfTheDayManager
     
   }
 }
@@ -71,6 +73,7 @@ export function createContainer(db: MySql, logger: Logger): ServiceContainer {
   const genusRepo = new GenusRepository(db)
   const speciesRepo = new SpeciesRepository(db)
   const crabDetailsRepo = new CrabDetailsRepository(db)
+  const crabOfTheDayRepo = new CrabOfTheDayRepository(db)
   const hasher = new BCryptHasher()
   const fileUpload = new FileUpload()
   const authenticator = new JWTAuthenticator(userRepo)
@@ -101,6 +104,7 @@ export function createContainer(db: MySql, logger: Logger): ServiceContainer {
       genus: genusRepo,
       species: speciesRepo,
       crabDetails: crabDetailsRepo,
+      crabOfTheDay: crabOfTheDayRepo
     },
     managers: {
       user: new UserManager(userRepo, hasher, authenticator),
@@ -118,7 +122,8 @@ export function createContainer(db: MySql, logger: Logger): ServiceContainer {
       subFamily: new  SubFamilyManager(subFamilyRepo),
       genus: new  GenusManager(genusRepo),
       species: new  SpeciesManager(speciesRepo),
-      crabDetails: new  CrabDetailsManager(crabDetailsRepo)
+      crabDetails: new  CrabDetailsManager(crabDetailsRepo),
+      crabOfTheDay: new CrabOfTheDayManager(crabOfTheDayRepo)
     }
   }
 }

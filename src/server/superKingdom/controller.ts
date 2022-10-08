@@ -20,7 +20,6 @@ export class SuperKingdomController {
     const body = ctx.request.body;
     const fileName = body.name;
     const authUser: AuthUser = ctx.state.user
-
     let files = ctx.request.files.file
     if (!(files instanceof Array)) {
       files = new Array(files)

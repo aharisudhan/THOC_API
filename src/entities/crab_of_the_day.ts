@@ -1,7 +1,7 @@
 export interface CrabOfTheDay {
   id?: number
   updated_by: number
-  crab_id: number
+  crabId: number
   created: Date
   updated: Date
 }

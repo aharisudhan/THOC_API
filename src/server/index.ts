@@ -22,6 +22,7 @@ import * as subFamily from "./subFamily";
 import * as genus from "./genus";
 import * as speices from "./speices";
 import * as crabDetails from "./crabDetails";
+import * as crabOfTheDay from "./crabOfTheDay";
 import * as koaBody from "koa-body";
 import * as cors from "@koa/cors";
 
@@ -112,6 +113,7 @@ export function createServer(container: ServiceContainer): AppServer {
   genus.init(app, container);
   speices.init(app, container);
   crabDetails.init(app, container);
+  crabOfTheDay.init(app, container);
 
   return appSrv;
 }

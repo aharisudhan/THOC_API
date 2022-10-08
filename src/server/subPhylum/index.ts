@@ -9,7 +9,7 @@ import { SubPhylumController } from './controller'
 import * as validators from './validators'
 
 export function init(server: Koa, container: ServiceContainer) {
-  const router = new Router({ prefix: '/api/v1/subphylum' })
+  const router = new Router({ prefix: '/api/v1/subPhylum' })
   const controller = new SubPhylumController(container.managers.subPhylum, container.lib.fileUpload)
   router.get(
     '/all',

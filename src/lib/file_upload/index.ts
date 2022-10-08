@@ -25,7 +25,10 @@ export class FileUpload  {
         let fileSavingPath = `${fileUploadPath}/${uploadedFileName.toString()}.${ext}`;
         const upStream = fs.createWriteStream(fileSavingPath);
         let serverPath = `${fullpath}/${uploadedFileName.toString()}.${ext}`;
-        fileList.push(serverPath);
+        let imageObject = {
+          src: serverPath
+        }
+        fileList.push(imageObject);
         reader.pipe(upStream);
         }
       return fileList;      
