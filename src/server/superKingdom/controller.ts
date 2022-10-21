@@ -1,5 +1,5 @@
 import { Context } from 'koa'
-import { SuperKingdom } from '../../entities'
+// import { SuperKingdom } from '../../entities'
 import { AuthUser } from '../../lib/authentication'
 import { FileUpload } from '../../lib/file_upload'
 import { SuperKingdomManager } from '../../managers'
@@ -17,21 +17,32 @@ export class SuperKingdomController {
   }
 
   public async create(ctx: Context) {
-    const body = ctx.request.body;
+    const body = ctx.request.body.data;
+    console.log("ctx.request.name:: ", body.name);
+    // console.log("ctx.request.images:: ", body.images);
+    console.log("ctx.request.dec:: ", body.description);
+    
     const fileName = body.name;
-    const authUser: AuthUser = ctx.state.user
-    let files = ctx.request.files.file
+    // const authUser: AuthUser = ctx.state.user
+    let files = ctx.request.body.images
+    console.log("files size::", files.length);
+    console.log("files::", files);
+    
     if (!(files instanceof Array)) {
       files = new Array(files)
     }
+    console.log("files", files);
+    
     const images = this.fileUpload.uploadFiles(this.filePath, fileName, files);
-    const superKingdomDto: SuperKingdom = ctx.request.body;
-    superKingdomDto.updated_by = authUser.id
-    superKingdomDto.images = JSON.stringify(images)
-    const newSuperKingdom = await this.manager.create(superKingdomDto)
-    ctx.body = new SuperKingdomModel(newSuperKingdom)
+    console.log("images:: ", images);
+    
+    // const superKingdomDto: SuperKingdom = ctx.request.body;
+    // superKingdomDto.updated_by = authUser.id
+    // superKingdomDto.images = JSON.stringify(images)
+    // const newSuperKingdom = await this.manager.create(superKingdomDto)
+    // ctx.body = new SuperKingdomModel(newSuperKingdom)
     ctx.status = 201
-    ctx.set('location', '/api/v1/superKingdom/me')
+    // ctx.set('location', '/api/v1/superKingdom/me')
   }
 
 
