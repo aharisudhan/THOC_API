@@ -31,6 +31,23 @@ export class CrabOrderRepository {
     return row;
   }
 
+  public async findBy(superKingdom: number, kingdom: number, phylum:number, subPhylum:number,  crabClass:number): Promise<any> {
+    const conn = await this.db.getConnection()
+    const row = await conn
+        .select('p.id', 'p.name')
+        .from('crab_order as p')
+        .where('p.super_kingdom', '=', superKingdom)
+        .where('p.kingdom', '=', kingdom)
+        .where('p.phylum', '=', phylum)
+        .where('p.sub_phylum', '=', subPhylum)
+        .where('p.crab_class', '=', crabClass)
+      .first()
+
+    if (!row) {
+      throw new NotFoundError('crab order does not exist')
+    }
+    return row;
+  }
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn

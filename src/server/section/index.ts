@@ -26,6 +26,14 @@ router.get(
     }),    
     controller.getById.bind(controller)
   )
+  
+  router.get(
+    '/filterBy',
+    middleware.authentication(container.lib.authenticator),
+    middleware.authorization([Role.user, Role.admin, Role.superAdmin]),
+    controller.getBy.bind(controller)
+  )
+  
   router.post(
     '/add',
     bodyParser(),

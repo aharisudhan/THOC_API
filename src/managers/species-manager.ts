@@ -18,6 +18,10 @@ export class SpeciesManager {
   public async findAll(): Promise<Species[]> {
     return this.repo.findAll();
   }
+  
+  public async findBy(superKingdom: number, kingdom: number, phylum: number, subPhylum: number, crabClass:number, crabOrder:number, infraOrder:number,section:number, subSection:number, superFamily:number, family:number, subFamily:number, genus:number): Promise<any[]> {
+    return this.repo.findBy(superKingdom, kingdom, phylum, subPhylum, crabClass, crabOrder,infraOrder,section, subSection, superFamily, family,subFamily, genus);
+  }
 
   public create(Species: Species): Promise<Species> {
     return this.repo.insert(Species);

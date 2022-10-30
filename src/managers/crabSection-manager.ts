@@ -15,6 +15,10 @@ export class CrabSectionManager {
   public async findAll(): Promise<CrabSection[]> {
     return this.repo.findAll();
   }
+  
+  public async findBy(superKingdom: number, kingdom: number, phylum: number, subPhylum: number, crabClass:number, crabOrder:number, infraOrder:number): Promise<any[]> {
+    return this.repo.findBy(superKingdom, kingdom, phylum, subPhylum, crabClass, crabOrder,infraOrder);
+  }
 
   public create(crabSection: CrabSection): Promise<CrabSection> {
     return this.repo.insert(crabSection);

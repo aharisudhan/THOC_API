@@ -51,6 +51,24 @@ export class InfraOrderRepository {
     return row;
   }
 
+  public async findBy(superKingdom: number, kingdom: number, phylum:number, subPhylum:number,  crabClass:number,  crabOrder:number): Promise<any> {
+    const conn = await this.db.getConnection()
+    const row = await conn
+        .select('p.id', 'p.name')
+        .from('infra_order as p')
+        .where('p.super_kingdom', '=', superKingdom)
+        .where('p.kingdom', '=', kingdom)
+        .where('p.phylum', '=', phylum)
+        .where('p.sub_phylum', '=', subPhylum)
+        .where('p.crab_class', '=', crabClass)
+        .where('p.crab_order', '=', crabOrder)
+      .first()
+
+    if (!row) {
+      throw new NotFoundError('infra order does not exist')
+    }
+    return row;
+  }
   public async insert(infraOrder: InfraOrder): Promise<InfraOrder> {
     infraOrder.created = new Date()
     infraOrder.updated = new Date()

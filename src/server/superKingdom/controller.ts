@@ -60,6 +60,11 @@ export class SuperKingdomController {
     ctx.status = 200
   }
   
+  public async getBy(ctx: Context) {
+    const  superKingdom = await this.manager.findBy()
+    ctx.body = superKingdom;
+    ctx.status = 200;
+  }
   
   public async updateStatus(ctx: Context) {
     const id = ctx.request.body.id

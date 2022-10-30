@@ -27,6 +27,21 @@ export class  ClassController {
     ctx.set('location', '/api/v1/class/me')
   }
 
+  public async getBy(ctx: Context) {
+    const queryParams = ctx.request.query;
+    const superKingdomId = queryParams.superKingdom;    
+    const kingdomId = queryParams.kingdom;    
+    const phylumId = queryParams.phylum;    
+    const subPhylumId = queryParams.subPhylum;    
+    if(superKingdomId && kingdomId && phylumId && subPhylumId){
+      const  crabClass = await this.manager.findBy(parseInt(superKingdomId[0]),parseInt(kingdomId[0]),parseInt(phylumId[0]),parseInt(subPhylumId[0]))
+      ctx.body = crabClass;
+      ctx.status = 200
+    }else{
+      ctx.body = "superKingdom, Kingdom, phylum and subPhylum parameters are required"
+      ctx.status = 400
+    }
+  }
 
   public async update(ctx: Context) {
     const body = ctx.request.body;

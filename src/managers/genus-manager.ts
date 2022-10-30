@@ -15,6 +15,10 @@ export class GenusManager {
     return this.repo.findByFamilyId(id)
   }
   
+  public async findBy(superKingdom: number, kingdom: number, phylum: number, subPhylum: number, crabClass:number, crabOrder:number, infraOrder:number,section:number, subSection:number, superFamily:number, family:number, subFamily:number): Promise<any[]> {
+    return this.repo.findBy(superKingdom, kingdom, phylum, subPhylum, crabClass, crabOrder,infraOrder,section, subSection, superFamily, family,subFamily);
+  }
+
   public async findAll(): Promise<Genus[]> {
     return this.repo.findAll();
   }

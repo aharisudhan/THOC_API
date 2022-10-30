@@ -53,6 +53,27 @@ export class SectionRepository {
     return row;
   }
 
+  
+  public async findBy(superKingdom: number, kingdom: number, phylum:number, subPhylum:number,  crabClass:number,  crabOrder:number, infraOrder:number): Promise<any> {
+    const conn = await this.db.getConnection()
+    const row = await conn
+        .select('p.id', 'p.name')
+        .from('crab_section as p')
+        .where('p.super_kingdom', '=', superKingdom)
+        .where('p.kingdom', '=', kingdom)
+        .where('p.phylum', '=', phylum)
+        .where('p.sub_phylum', '=', subPhylum)
+        .where('p.crab_class', '=', crabClass)
+        .where('p.crab_order', '=', crabOrder)
+        .where('p.infra_order', '=', infraOrder)
+      .first()
+
+    if (!row) {
+      throw new NotFoundError(' section does not exist')
+    }
+    return row;
+  }
+
   public async insert(section: CrabSection): Promise<CrabSection> {
     section.created = new Date()
     section.updated = new Date()

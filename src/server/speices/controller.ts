@@ -66,6 +66,34 @@ export class  SpeciesController {
       ctx.status = 400
     }
   }
+  
+
+  public async getBy(ctx: Context) {
+    const queryParams = ctx.request.query;
+    const superKingdomId = queryParams.superKingdom;    
+    const kingdomId = queryParams.kingdom;    
+    const phylumId = queryParams.phylum;    
+    const subPhylumId = queryParams.subPhylum;    
+    const crabClassId = queryParams.class;    
+    const crabOrderId = queryParams.order;    
+    const infraOrderId = queryParams.infraOrder;    
+    const sectionId = queryParams.section;    
+    const subSectionId = queryParams.subSection;    
+    const superFamilyId = queryParams.superFamily;    
+    const familyId = queryParams.family;    
+    const subFamilyId = queryParams.subFamily;    
+    const genusId = queryParams.genus;    
+     
+    if(superKingdomId && kingdomId && phylumId && subPhylumId && crabClassId && crabOrderId && infraOrderId && sectionId && subSectionId && superFamilyId && familyId && subFamilyId && genusId){
+      const  crabClass = await this.manager.findBy(parseInt(superKingdomId[0]),parseInt(kingdomId[0]),parseInt(phylumId[0]),parseInt(subPhylumId[0]),parseInt(crabClassId[0]),parseInt(crabOrderId[0]),parseInt(infraOrderId[0]),parseInt(sectionId[0]),parseInt(subSectionId[0]),parseInt(superFamilyId[0]),parseInt(familyId[0]),parseInt(subFamilyId[0]),parseInt(genusId[0]))
+      ctx.body = crabClass;
+      ctx.status = 200
+    }else{
+      ctx.body = "superKingdom, Kingdom, phylum, subPhylum, class, order, infraOrder, section, subSection, superFamily, family,subFamily, genus parameters are required"
+      ctx.status = 400
+    }
+  }
+
 
   public async getAll(ctx: Context) {
     const  speciesList = await this.manager.findAll()

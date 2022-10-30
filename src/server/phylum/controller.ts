@@ -27,6 +27,20 @@ export class  PhylumController {
   }
 
 
+  public async getBy(ctx: Context) {
+    const queryParams = ctx.request.query;
+    const superKingdomId = queryParams.superKingdom;    
+    const kingdomId = queryParams.kingdom;    
+    if(superKingdomId && kingdomId){
+      const  phylum = await this.manager.findBy(parseInt(superKingdomId[0]),parseInt(kingdomId[0]))
+      ctx.body = phylum;
+      ctx.status = 200
+    }else{
+      ctx.body = "superKingdom and Kingdom parameters are required"
+      ctx.status = 400
+    }
+  }
+  
   public async update(ctx: Context) {
     const body = ctx.request.body;
     const fileName = body.name;

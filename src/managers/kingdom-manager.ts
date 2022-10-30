@@ -11,6 +11,11 @@ export class KingdomManager {
   public findById(id: number): Promise<Kingdom> {
     return this.repo.findById(id)
   }
+
+  
+  public findBy(superKingdom: number): Promise<Kingdom> {
+    return this.repo.findBy(superKingdom)
+  }
   
   public async findAll(): Promise<Kingdom[]> {
     return this.repo.findAll();

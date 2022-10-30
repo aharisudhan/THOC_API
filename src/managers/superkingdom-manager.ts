@@ -16,6 +16,9 @@ export class SuperKingdomManager {
     return this.repo.findAll();
   }
 
+  public async findBy(): Promise<SuperKingdom[]> {
+    return this.repo.findBy();
+  }
   public create(superkingdom: SuperKingdom): Promise<SuperKingdom> {
     return this.repo.insert(superkingdom);
   }

@@ -12,6 +12,10 @@ export class SubSectionManager {
     return this.repo.findById(id)
   }
   
+  public async findBy(superKingdom: number, kingdom: number, phylum: number, subPhylum: number, crabClass:number, crabOrder:number, infraOrder:number,section:number): Promise<any[]> {
+    return this.repo.findBy(superKingdom, kingdom, phylum, subPhylum, crabClass, crabOrder,infraOrder,section);
+  }
+
   public async findAll(): Promise<SubSection[]> {
     return this.repo.findAll();
   }

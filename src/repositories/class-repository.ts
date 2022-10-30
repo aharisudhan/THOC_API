@@ -30,6 +30,23 @@ export class CrabClassRepository {
     return row
   }
 
+  public async findBy(superKingdom: number, kingdom: number, phylum:number, subPhylum:number): Promise<any> {
+    const conn = await this.db.getConnection()
+    const row = await conn
+        .select('p.id', 'p.name')
+        .from('crab_class as p')
+        .where('p.super_kingdom', '=', superKingdom)
+        .where('p.kingdom', '=', kingdom)
+        .where('p.phylum', '=', phylum)
+        .where('p.sub_phylum', '=', subPhylum)
+      .first()
+
+    if (!row) {
+      throw new NotFoundError('class does not exist')
+    }
+    return row;
+  }
+  
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn

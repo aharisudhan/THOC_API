@@ -55,6 +55,18 @@ export class  KingdomController {
     ctx.status = 200
   }
 
+  public async getBy(ctx: Context) {
+    const queryParams = ctx.request.query;
+    const superKingdomId = queryParams.superKingdom;    
+    if(superKingdomId){
+      const  kingdom = await this.manager.findBy(parseInt(superKingdomId[0]))
+      ctx.body = kingdom;
+      ctx.status = 200
+    }else{
+      ctx.body = "superKingdom  parameters are required"
+      ctx.status = 400
+    }
+  }
   public async getAll(ctx: Context) {
     const  KingdomList = await this.manager.findAll()
     ctx.body =  KingdomList

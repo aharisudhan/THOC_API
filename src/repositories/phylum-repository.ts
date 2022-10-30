@@ -43,6 +43,21 @@ export class PhylumRepository {
     return row;
   }
 
+  public async findBy(superKingdom: number, kingdom: number): Promise<any> {
+    const conn = await this.db.getConnection()
+    const row = await conn
+        .select('p.id', 'p.name')
+        .from('phylum as p')
+        .where('p.super_kingdom', '=', superKingdom)
+        .where('p.kingdom', '=', kingdom)
+      .first()
+
+    if (!row) {
+      throw new NotFoundError('phylum does not exist')
+    }
+    return row;
+  }
+
   public async insert(phylum: Phylum): Promise<Phylum> {
     phylum.created = new Date()
     phylum.updated = new Date()

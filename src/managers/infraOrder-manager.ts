@@ -16,6 +16,10 @@ export class InfraOrderManager {
     return this.repo.findAll();
   }
 
+  public async findBy(superKingdom: number, kingdom: number, phylum: number, subPhylum: number, crabClass:number, crabOrder:number): Promise<any[]> {
+    return this.repo.findBy(superKingdom, kingdom, phylum, subPhylum, crabClass, crabOrder);
+  }
+  
   public create(infraOrder: InfraOrder): Promise<InfraOrder> {
     return this.repo.insert(infraOrder);
   }

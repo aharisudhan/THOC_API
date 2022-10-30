@@ -33,6 +33,29 @@ export class SubSectionRepository {
     this.transform(row)
     return row 
   }
+  
+  
+  public async findBy(superKingdom: number, kingdom: number, phylum:number, subPhylum:number,  crabClass:number,  crabOrder:number, infraOrder:number, section:number): Promise<any> {
+    const conn = await this.db.getConnection()
+    const row = await conn
+        .select('p.id', 'p.name')
+        .from('sub_section as p')
+        .where('p.super_kingdom', '=', superKingdom)
+        .where('p.kingdom', '=', kingdom)
+        .where('p.phylum', '=', phylum)
+        .where('p.sub_phylum', '=', subPhylum)
+        .where('p.crab_class', '=', crabClass)
+        .where('p.crab_order', '=', crabOrder)
+        .where('p.infra_order', '=', infraOrder)
+        .where('p.crab_section', '=', section)
+      .first()
+
+    if (!row) {
+      throw new NotFoundError(' sub section does not exist')
+    }
+    return row;
+  }
+
 
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()

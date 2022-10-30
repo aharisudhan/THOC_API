@@ -47,6 +47,27 @@ export class  SuperFamilyController {
     ctx.status = 200
   }
 
+  public async getBy(ctx: Context) {
+    const queryParams = ctx.request.query;
+    const superKingdomId = queryParams.superKingdom;    
+    const kingdomId = queryParams.kingdom;    
+    const phylumId = queryParams.phylum;    
+    const subPhylumId = queryParams.subPhylum;    
+    const crabClassId = queryParams.class;    
+    const crabOrderId = queryParams.order;    
+    const infraOrderId = queryParams.infraOrder;    
+    const sectionId = queryParams.section;    
+    const subSectionId = queryParams.subSection;    
+     
+    if(superKingdomId && kingdomId && phylumId && subPhylumId && crabClassId && crabOrderId && infraOrderId && sectionId && subSectionId ){
+      const  crabClass = await this.manager.findBy(parseInt(superKingdomId[0]),parseInt(kingdomId[0]),parseInt(phylumId[0]),parseInt(subPhylumId[0]),parseInt(crabClassId[0]),parseInt(crabOrderId[0]),parseInt(infraOrderId[0]),parseInt(sectionId[0]),parseInt(subSectionId[0]))
+      ctx.body = crabClass;
+      ctx.status = 200
+    }else{
+      ctx.body = "superKingdom, Kingdom, phylum, subPhylum, class, order, infraOrder, section, subSection, superFamilyId parameters are required"
+      ctx.status = 400
+    }
+  }
   public async getById(ctx: Context) {
     const id = ctx.params.id;
     const  superFamily = await this.manager.findById(id)

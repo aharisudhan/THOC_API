@@ -26,6 +26,21 @@ export class KingdomRepository {
     return row; 
   }
 
+  
+  public async findBy(superKingdom: number): Promise<any> {
+    const conn = await this.db.getConnection()
+    const row = await conn
+        .select('k.id', 'k.name')
+        .from('kingdom as k')
+        .where('k.super_kingdom', '=', superKingdom)
+        .first() 
+    if (!row) {
+      throw new NotFoundError('Kingdom does not exist')
+    }
+    this.transform(row);
+    return row; 
+  }
+
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn

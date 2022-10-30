@@ -16,6 +16,9 @@ export class SubPhylumManager {
     return this.repo.findAll();
   }
 
+  public async findBy(superKingdom: number, kingdom: number, phylum: number): Promise<any[]> {
+    return this.repo.findBy(superKingdom, kingdom, phylum);
+  }
   public create(subPhylum: SubPhylum): Promise<SubPhylum> {
     return this.repo.insert(subPhylum);
   }

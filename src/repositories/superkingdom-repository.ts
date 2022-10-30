@@ -40,6 +40,17 @@ export class SuperKingdomRepository {
     return row;
   }
 
+  public async findBy(): Promise<any> {
+    const conn = await this.db.getConnection()
+    const row = await conn
+      .select('sk.id','sk.name')
+      .from('super_kingdom as sk')
+    if (!row) {
+      throw new NotFoundError('No SuperKingdom found')
+    }  
+    return row;
+  }
+
   public async insert(superKingdom: SuperKingdom): Promise<SuperKingdom> {
     superKingdom.created = new Date()
     superKingdom.updated = new Date()

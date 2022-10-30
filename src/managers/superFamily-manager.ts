@@ -16,6 +16,9 @@ export class SuperFamilyManager {
     return this.repo.findAll();
   }
 
+  public async findBy(superKingdom: number, kingdom: number, phylum: number, subPhylum: number, crabClass:number, crabOrder:number, infraOrder:number,section:number, subSection:number): Promise<any[]> {
+    return this.repo.findBy(superKingdom, kingdom, phylum, subPhylum, crabClass, crabOrder,infraOrder,section, subSection);
+  }
   public create(SuperFamily: SuperFamily): Promise<SuperFamily> {
     return this.repo.insert(SuperFamily);
   }

@@ -29,6 +29,22 @@ export class SubPhylumRepository {
     return row
   }
 
+  public async findBy(superKingdom: number, kingdom: number, phylum:number): Promise<any> {
+    const conn = await this.db.getConnection()
+    const row = await conn
+        .select('p.id', 'p.name')
+        .from('sub_phylum as p')
+        .where('p.super_kingdom', '=', superKingdom)
+        .where('p.kingdom', '=', kingdom)
+        .where('p.phylum', '=', phylum)
+      .first()
+
+    if (!row) {
+      throw new NotFoundError('sub phylum does not exist')
+    }
+    return row;
+  }
+  
   public async findAll(): Promise<any> {
     const conn = await this.db.getConnection()
     const row = await conn
