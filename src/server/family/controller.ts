@@ -17,18 +17,9 @@ export class  FamilyController {
   }
 
   public async create(ctx: Context) {
-    const body = ctx.request.body;
-    const fileName = body.name;
     const authUser: AuthUser = ctx.state.user
-
-    let files = ctx.request.files.file
-    if (!(files instanceof Array)) {
-      files = new Array(files)
-    }
-    const images = this.fileUpload.uploadFiles(this.filePath, fileName, files);
     const  familyDto:  Family = ctx.request.body;
     familyDto.updated_by = authUser.id
-    familyDto.images = JSON.stringify(images)
     const newFamily = await this.manager.create(familyDto)
     ctx.body = new  FamilyModel(newFamily)
     ctx.status = 201

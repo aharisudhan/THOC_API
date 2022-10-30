@@ -17,18 +17,9 @@ export class  SubSectionController {
   }
 
   public async create(ctx: Context) {
-    const body = ctx.request.body;
-    const fileName = body.name;
     const authUser: AuthUser = ctx.state.user
-
-    let files = ctx.request.files.file
-    if (!(files instanceof Array)) {
-      files = new Array(files)
-    }
-    const images = this.fileUpload.uploadFiles(this.filePath, fileName, files);
     const  subSectionDto:  SubSection = ctx.request.body;
      subSectionDto.updated_by = authUser.id
-     subSectionDto.images = JSON.stringify(images)
     const newSubSection = await this.manager.create(subSectionDto)
     ctx.body = new  SubSectionModel(newSubSection)
     ctx.status = 201

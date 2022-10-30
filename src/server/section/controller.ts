@@ -17,18 +17,9 @@ export class  SectionController {
   }
 
   public async create(ctx: Context) {
-    const body = ctx.request.body;
-    const fileName = body.name;
     const authUser: AuthUser = ctx.state.user
-
-    let files = ctx.request.files.file
-    if (!(files instanceof Array)) {
-      files = new Array(files)
-    }
-    const images = this.fileUpload.uploadFiles(this.filePath, fileName, files);
     const  crabSectionDto:  CrabSection = ctx.request.body;
-     crabSectionDto.updated_by = authUser.id
-     crabSectionDto.images = JSON.stringify(images)
+    crabSectionDto.updated_by = authUser.id
     const newInfraOrder = await this.manager.create(crabSectionDto)
     ctx.body = new  SectionModel(newInfraOrder)
     ctx.status = 201

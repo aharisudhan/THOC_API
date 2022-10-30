@@ -18,17 +18,9 @@ export class  ClassController {
 
   public async create(ctx: Context) {
     const body = ctx.request.body;
-    const fileName = body.name;
     const authUser: AuthUser = ctx.state.user
-
-    let files = ctx.request.files.file
-    if (!(files instanceof Array)) {
-      files = new Array(files)
-    }
-    const images = this.fileUpload.uploadFiles(this.filePath, fileName, files);
-    const  classDto:  CrabClass = ctx.request.body;
-     classDto.updated_by = authUser.id
-     classDto.images = JSON.stringify(images)
+    const  classDto:  CrabClass = body;
+    classDto.updated_by = authUser.id
     const newPhylum = await this.manager.create(classDto)
     ctx.body = new  ClassModel(newPhylum)
     ctx.status = 201

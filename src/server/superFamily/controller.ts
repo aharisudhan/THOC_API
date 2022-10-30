@@ -17,23 +17,14 @@ export class  SuperFamilyController {
   }
 
   public async create(ctx: Context) {
-    const body = ctx.request.body;
-    const fileName = body.name;
-    const authUser: AuthUser = ctx.state.user
-
-    let files = ctx.request.files.file
-    if (!(files instanceof Array)) {
-      files = new Array(files)
-    }
-    const images = this.fileUpload.uploadFiles(this.filePath, fileName, files);
-    const  superFamilyDto:  SuperFamily = ctx.request.body;
-     superFamilyDto.updated_by = authUser.id
-     superFamilyDto.images = JSON.stringify(images)
-    const newSuperFamily = await this.manager.create(superFamilyDto)
-    ctx.body = new  SuperFamilyModel(newSuperFamily)
-    ctx.status = 201
-    ctx.set('location', '/api/v1/superFamily/me')
-  }
+  const authUser: AuthUser = ctx.state.user
+  const  superFamilyDto:  SuperFamily = ctx.request.body;
+   superFamilyDto.updated_by = authUser.id
+  const newSuperFamily = await this.manager.create(superFamilyDto)
+  ctx.body = new  SuperFamilyModel(newSuperFamily)
+  ctx.status = 201
+  ctx.set('location', '/api/v1/superFamily/me')
+}
 
 
   public async update(ctx: Context) {

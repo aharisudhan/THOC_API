@@ -17,18 +17,9 @@ export class  OrderController {
   }
 
   public async create(ctx: Context) {
-    const body = ctx.request.body;
-    const fileName = body.name;
     const authUser: AuthUser = ctx.state.user
-
-    let files = ctx.request.files.file
-    if (!(files instanceof Array)) {
-      files = new Array(files)
-    }
-    const images = this.fileUpload.uploadFiles(this.filePath, fileName, files);
     const  orderDto:  CrabOrder = ctx.request.body;
-     orderDto.updated_by = authUser.id
-     orderDto.images = JSON.stringify(images)
+    orderDto.updated_by = authUser.id
     const newOrder = await this.manager.create(orderDto)
     ctx.body = new  OrderModel(newOrder)
     ctx.status = 201

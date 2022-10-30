@@ -17,18 +17,9 @@ export class  PhylumController {
   }
 
   public async create(ctx: Context) {
-    const body = ctx.request.body;
-    const fileName = body.name;
     const authUser: AuthUser = ctx.state.user
-
-    let files = ctx.request.files.file
-    if (!(files instanceof Array)) {
-      files = new Array(files)
-    }
-    const images = this.fileUpload.uploadFiles(this.filePath, fileName, files);
     const  PhylumDto:  Phylum = ctx.request.body;
-     PhylumDto.updated_by = authUser.id
-     PhylumDto.images = JSON.stringify(images)
+    PhylumDto.updated_by = authUser.id
     const newPhylum = await this.manager.create(PhylumDto)
     ctx.body = new  PhylumModel(newPhylum)
     ctx.status = 201

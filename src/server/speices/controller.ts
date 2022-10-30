@@ -17,18 +17,9 @@ export class  SpeciesController {
   }
 
   public async create(ctx: Context) {
-    const body = ctx.request.body;
-    const fileName = body.name;
     const authUser: AuthUser = ctx.state.user
-
-    let files = ctx.request.files.file
-    if (!(files instanceof Array)) {
-      files = new Array(files)
-    }
-    const images = this.fileUpload.uploadFiles(this.filePath, fileName, files);
     const  speciesDto:  Species = ctx.request.body;
     speciesDto.updated_by = authUser.id
-    speciesDto.images = JSON.stringify(images)
     const newSpecies = await this.manager.create(speciesDto)
     ctx.body = new  SpeciesModel(newSpecies)
     ctx.status = 201

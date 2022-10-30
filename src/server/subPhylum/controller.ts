@@ -17,18 +17,9 @@ export class  SubPhylumController {
   }
 
   public async create(ctx: Context) {
-    const body = ctx.request.body;
-    const fileName = body.name;
     const authUser: AuthUser = ctx.state.user
-
-    let files = ctx.request.files.file
-    if (!(files instanceof Array)) {
-      files = new Array(files)
-    }
-    const images = this.fileUpload.uploadFiles(this.filePath, fileName, files);
     const  SubPhylumDto:  SubPhylum = ctx.request.body;
      SubPhylumDto.updated_by = authUser.id
-     SubPhylumDto.images = JSON.stringify(images)
     const newPhylum = await this.manager.create(SubPhylumDto)
     ctx.body = new  SubPhylumModel(newPhylum)
     ctx.status = 201

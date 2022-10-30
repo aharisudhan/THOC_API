@@ -17,18 +17,9 @@ export class  GenusController {
   }
 
   public async create(ctx: Context) {
-    const body = ctx.request.body;
-    const fileName = body.name;
     const authUser: AuthUser = ctx.state.user
-
-    let files = ctx.request.files.file
-    if (!(files instanceof Array)) {
-      files = new Array(files)
-    }
-    const images = this.fileUpload.uploadFiles(this.filePath, fileName, files);
     const  genusDto:  Genus = ctx.request.body;
     genusDto.updated_by = authUser.id
-    genusDto.images = JSON.stringify(images)
     const newGenus = await this.manager.create(genusDto)
     ctx.body = new  GenusModel(newGenus)
     ctx.status = 201

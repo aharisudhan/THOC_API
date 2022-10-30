@@ -17,18 +17,9 @@ export class  CrabDetailsController {
   }
 
   public async create(ctx: Context) {
-    const body = ctx.request.body;
-    const fileName = body.name;
-    const authUser: AuthUser = ctx.state.user
-
-    let files = ctx.request.files.file
-    if (!(files instanceof Array)) {
-      files = new Array(files)
-    }
-    const images = this.fileUpload.uploadFiles(this.filePath, fileName, files);
+    const authUser: AuthUser = ctx.state.user;
     const  crabDetailsDto:  CrabDetails = ctx.request.body;
     crabDetailsDto.updated_by = authUser.id
-    crabDetailsDto.images = JSON.stringify(images)
     const newSpecies = await this.manager.create(crabDetailsDto)
     ctx.body = new  crabDetailsModel(newSpecies)
     ctx.status = 201

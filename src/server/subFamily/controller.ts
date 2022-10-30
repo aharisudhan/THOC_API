@@ -17,18 +17,9 @@ export class  SubFamilyController {
   }
 
   public async create(ctx: Context) {
-    const body = ctx.request.body;
-    const fileName = body.name;
     const authUser: AuthUser = ctx.state.user
-
-    let files = ctx.request.files.file
-    if (!(files instanceof Array)) {
-      files = new Array(files)
-    }
-    const images = this.fileUpload.uploadFiles(this.filePath, fileName, files);
     const  subFamilyDto:  SubFamily = ctx.request.body;
     subFamilyDto.updated_by = authUser.id
-    subFamilyDto.images = JSON.stringify(images)
     const newSubFamily = await this.manager.create(subFamilyDto)
     ctx.body = new  SubFamilyModel(newSubFamily)
     ctx.status = 201

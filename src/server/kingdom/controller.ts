@@ -18,17 +18,9 @@ export class  KingdomController {
 
   public async create(ctx: Context) {
     const body = ctx.request.body;
-    const fileName = body.name;
-    const authUser: AuthUser = ctx.state.user
-
-    let files = ctx.request.files.file
-    if (!(files instanceof Array)) {
-      files = new Array(files)
-    }
-    const images = this.fileUpload.uploadFiles(this.filePath, fileName, files);
-    const  KingdomDto:  Kingdom = ctx.request.body;
-     KingdomDto.updated_by = authUser.id
-     KingdomDto.images = JSON.stringify(images)
+    const authUser: AuthUser = ctx.state.user;
+    const  KingdomDto:  Kingdom = body;
+    KingdomDto.updated_by = authUser.id;
     const newKingdom = await this.manager.create( KingdomDto)
     ctx.body = new  KingdomModel(newKingdom)
     ctx.status = 201
@@ -38,9 +30,9 @@ export class  KingdomController {
 
   public async update(ctx: Context) {
     const body = ctx.request.body;
-    const fileName = body.name;
-    const id = body.id;
     const authUser: AuthUser = ctx.state.user
+    const id = body.id;
+    const fileName = body.name;
     let files = ctx.request.files.file
     if (!(files instanceof Array)) {
       files = new Array(files)
