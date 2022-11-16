@@ -55,7 +55,6 @@ export class GenusRepository {
         .where('p.super_family', '=', superFamily)
         .where('p.family', '=', family)
         .where('p.sub_family', '=', subFamily)
-      .first()
 
     if (!row) {
       throw new NotFoundError(' genus does not exist')

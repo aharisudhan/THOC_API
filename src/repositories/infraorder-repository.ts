@@ -62,7 +62,6 @@ export class InfraOrderRepository {
         .where('p.sub_phylum', '=', subPhylum)
         .where('p.crab_class', '=', crabClass)
         .where('p.crab_order', '=', crabOrder)
-      .first()
 
     if (!row) {
       throw new NotFoundError('infra order does not exist')

@@ -54,7 +54,6 @@ export class SubFamilyRepository {
         .where('p.sub_section', '=', subSection)
         .where('p.super_family', '=', superFamily)
         .where('p.family', '=', family)
-      .first()
 
     if (!row) {
       throw new NotFoundError(' sub family does not exist')

@@ -50,7 +50,6 @@ export class PhylumRepository {
         .from('phylum as p')
         .where('p.super_kingdom', '=', superKingdom)
         .where('p.kingdom', '=', kingdom)
-      .first()
 
     if (!row) {
       throw new NotFoundError('phylum does not exist')

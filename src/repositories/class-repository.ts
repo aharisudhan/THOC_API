@@ -39,8 +39,6 @@ export class CrabClassRepository {
         .where('p.kingdom', '=', kingdom)
         .where('p.phylum', '=', phylum)
         .where('p.sub_phylum', '=', subPhylum)
-      .first()
-
     if (!row) {
       throw new NotFoundError('class does not exist')
     }

@@ -66,7 +66,6 @@ export class SectionRepository {
         .where('p.crab_class', '=', crabClass)
         .where('p.crab_order', '=', crabOrder)
         .where('p.infra_order', '=', infraOrder)
-      .first()
 
     if (!row) {
       throw new NotFoundError(' section does not exist')

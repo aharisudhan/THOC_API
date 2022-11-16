@@ -41,7 +41,6 @@ export class CrabOrderRepository {
         .where('p.phylum', '=', phylum)
         .where('p.sub_phylum', '=', subPhylum)
         .where('p.crab_class', '=', crabClass)
-      .first()
 
     if (!row) {
       throw new NotFoundError('crab order does not exist')

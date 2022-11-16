@@ -17,6 +17,14 @@ export function init(server: Koa, container: ServiceContainer) {
     middleware.authorization([Role.user, Role.admin, Role.superAdmin]),
     controller.getAll.bind(controller)
   )
+  
+  router.get(
+    '/filterBy',
+    middleware.authentication(container.lib.authenticator),
+    middleware.authorization([Role.user, Role.admin, Role.superAdmin]),
+    controller.getBy.bind(controller)
+  )
+  
 router.get(
     '/:id',
     middleware.authentication(container.lib.authenticator),
@@ -25,13 +33,6 @@ router.get(
       params: { id: Joi.number().required() }
     }),    
     controller.getById.bind(controller)
-  )
-  
-  router.get(
-    '/filterBy',
-    middleware.authentication(container.lib.authenticator),
-    middleware.authorization([Role.user, Role.admin, Role.superAdmin]),
-    controller.getBy.bind(controller)
   )
   
   router.post(

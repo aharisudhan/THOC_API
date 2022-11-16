@@ -53,7 +53,6 @@ export class FamilyRepository {
         .where('p.crab_section', '=', section)
         .where('p.sub_section', '=', subSection)
         .where('p.super_family', '=', superFamily)
-      .first()
 
     if (!row) {
       throw new NotFoundError(' family does not exist')

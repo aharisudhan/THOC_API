@@ -55,6 +55,15 @@ export class  CrabDetailsController {
   }
 
   public async getAll(ctx: Context) {
+    const queryParams = ctx.request.query;
+    const phylumId = queryParams.phylum;    
+    const speciesId = queryParams.species;    
+    const familyId = queryParams.family; 
+    const searchTerm = queryParams.search; 
+    console.log("searchTerm::", searchTerm);
+    console.log("familyId::", familyId);
+    console.log("phylumId::", phylumId);
+    console.log("speciesId::", speciesId);
     const  crabDetailsList = await this.manager.findAll()
     ctx.body =  crabDetailsList
     ctx.status = 200

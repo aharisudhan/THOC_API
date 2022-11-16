@@ -50,7 +50,6 @@ export class SuperFamilyRepository {
         .where('p.infra_order', '=', infraOrder)
         .where('p.crab_section', '=', section)
         .where('p.sub_section', '=', subSection)
-      .first()
 
     if (!row) {
       throw new NotFoundError(' super family does not exist')

@@ -58,8 +58,6 @@ export class SpeciesRepository {
         .where('p.family', '=', family)
         .where('p.sub_family', '=', subFamily)
         .where('p.genus', '=', genus)
-      .first()
-
     if (!row) {
       throw new NotFoundError(' species does not exist')
     }

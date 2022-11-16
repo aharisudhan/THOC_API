@@ -37,7 +37,6 @@ export class SubPhylumRepository {
         .where('p.super_kingdom', '=', superKingdom)
         .where('p.kingdom', '=', kingdom)
         .where('p.phylum', '=', phylum)
-      .first()
 
     if (!row) {
       throw new NotFoundError('sub phylum does not exist')

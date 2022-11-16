@@ -32,9 +32,8 @@ export class KingdomRepository {
     const row = await conn
         .select('k.id', 'k.name')
         .from('kingdom as k')
-        .where('k.super_kingdom', '=', superKingdom)
-        .first() 
-    if (!row) {
+        .where('k.super_kingdom', '=', superKingdom);
+      if (!row) {
       throw new NotFoundError('Kingdom does not exist')
     }
     this.transform(row);
